@@ -1,0 +1,16 @@
+# Cloudflare settings for the panthalabs.com website worker, copied from the dashboard on 2026-12-02.
+# Cloudflare builds this folder (root directory "panthalabs") on every push to main.
+name = "panthalabs"
+main = "dist/worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+keep_vars = true
+
+routes = [
+  { pattern = "panthalabs.com", custom_domain = true },
+  { pattern = "www.panthalabs.com", custom_domain = true },
+]
+
+[build]
+command = "npm run build"

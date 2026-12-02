@@ -4,6 +4,8 @@
 `telegrf` worker, settings in `wrangler.toml`). Nothing is pasted by hand any more. To go back to an earlier
 version, use Deployments in the worker's Cloudflare page. Build locally with `npm run build`.
 
+The Pantha Labs website (panthalabs.com) lives in `panthalabs/`, deployed the same way by its own worker.
+
 # Telegrf
 
 Rebuilt on November 27, 2026 from the version 117 website file (telegrf-site-v117.txt), after the working copy was lost.
