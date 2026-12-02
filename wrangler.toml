@@ -1,0 +1,30 @@
+# Cloudflare settings for the telegrf.com website worker, copied from the dashboard on 2026-12-02.
+# Cloudflare runs `npx wrangler deploy` on every push to main; the [build] step makes dist/worker.js first.
+# The secrets ADMIN_PASSWORD and FCM_SERVICE_ACCOUNT live only in Cloudflare and are kept on every deploy.
+name = "telegrf"
+main = "dist/worker.js"
+compatibility_date = "2026-10-28"
+workers_dev = true
+preview_urls = false
+keep_vars = true
+
+routes = [
+  { pattern = "telegrf.com", custom_domain = true },
+  { pattern = "www.telegrf.com", custom_domain = true },
+  { pattern = "telegrf.app", custom_domain = true },
+  { pattern = "www.telegrf.app", custom_domain = true },
+]
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "0f9367596f0b480395a6dd0fbe611828"
+
+[build]
+command = "npm run build"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
