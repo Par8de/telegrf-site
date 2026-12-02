@@ -1,3 +1,9 @@
+# Telegrf website
+
+**Deploying:** every push to `main` on GitHub is built and deployed by Cloudflare (Workers Builds on the
+`telegrf` worker, settings in `wrangler.toml`). Nothing is pasted by hand any more. To go back to an earlier
+version, use Deployments in the worker's Cloudflare page. Build locally with `npm run build`.
+
 # Telegrf
 
 Rebuilt on November 27, 2026 from the version 117 website file (telegrf-site-v117.txt), after the working copy was lost.
