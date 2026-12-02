@@ -1,0 +1,7 @@
+{
+  "name": "telegrf-site",
+  "private": true,
+  "scripts": {
+    "build": "node tools/make-site-worker.mjs dist/worker.js && node tools/check-build.mjs dist/worker.js"
+  }
+}

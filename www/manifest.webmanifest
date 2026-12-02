@@ -1,0 +1,28 @@
+{
+ "name": "Telegrf",
+ "short_name": "Telegrf",
+ "description": "Talk, text, video call and go live, straight between phones. No account needed.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0B0E13",
+ "theme_color": "#0B0E13",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  },
+  {
+   "src": "icons/maskable.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+dist/
+cher-site-worker.js
+node_modules/
+.wrangler/
+*.local.*

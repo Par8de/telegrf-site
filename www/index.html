@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Telegrf</title>
+<meta name="description" content="Talk, text, beep and send files between any two devices. No accounts, no uploads.">
+<meta name="theme-color" content="#0B0E13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF2F7" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Telegrf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+<script>try{var dl=(location.search.match(/[?&]look=(glow|light|bold)/)||[])[1];if(dl)localStorage.setItem('cher-desklook',dl);var ph=(location.search.match(/[?&]photo=([1-3])/)||[])[1]||(1+Math.floor(Math.random()*3));document.documentElement.style.setProperty('--dkphoto','url(img/people-'+ph+'.webp)');var dk=document.documentElement.dataset.desk=dl||localStorage.getItem('cher-desklook')||'glow';var th=localStorage.getItem('cher-theme');if(dk!=='light'&&th!=='light'&&th!=='dark'&&matchMedia('(min-width:1180px)').matches)document.documentElement.dataset.deskdark='1'}catch(e){document.documentElement.dataset.desk='glow'}</script>
+<script>try{var t=localStorage.getItem('cher-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=t==='light'||(t!=='dark'&&!document.documentElement.dataset.deskdark&&matchMedia('(prefers-color-scheme: light)').matches);if(document.documentElement.dataset.deskdark&&t!=='light')document.documentElement.dataset.theme='dark';if(l)document.documentElement.classList.add('lt')}catch(e){}</script>
+</head>
+<body>
+<!-- Age check: shown once, before Telegrf connects to anything -->
+<div class="agegate" id="agegate" hidden role="dialog" aria-modal="true" aria-labelledby="age-h">
+  <div class="agecard">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <div id="ageask">
+      <h1 id="age-h">Welcome to Telegrf</h1>
+      <p id="agetext">Telegrf is for adults. Enter your date of birth to continue.</p>
+      <div class="agerow">
+        <select id="age-m" aria-label="Month"></select>
+        <select id="age-d" aria-label="Day"></select>
+        <select id="age-y" aria-label="Year"></select>
+      </div>
+      <button type="button" id="agego" disabled>Continue</button>
+      <p class="agefine" id="agefine">By continuing, you agree to the <a class="legallink" href="https://telegrf.com/terms" target="_blank" rel="noopener">Terms of Service</a> and <a class="legallink" href="https://telegrf.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>. Your date of birth stays on this device.</p>
+    </div>
+    <div id="ageno" hidden>
+      <h1 id="ageno-h">Sorry</h1>
+      <p id="agenotext">Telegrf is only for people 18 and older.</p>
+    </div>
+  </div>
+</div>
+<div class="agegate modegate" id="modegate" hidden role="dialog" aria-modal="true" aria-labelledby="mode-h">
+  <div class="agecard">
+    <img src="icons/icon-192.png" alt="" width="64" height="64">
+    <h1 id="mode-h">How will you use Telegrf?</h1>
+    <p>You can change this anytime in Settings.</p>
+    <button type="button" class="modepick" data-mode="personal"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg><span><b>Personal</b><small>Calls, chats and fun with friends and family</small></span></button>
+    <button type="button" class="modepick" data-mode="business"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></svg><span><b>Business</b><small>Everything in Personal, plus a business profile and a waiting room for customers</small></span></button>
+  </div>
+</div>
+<div class="f2f" id="f2f" hidden role="dialog" aria-modal="true" aria-label="Face-to-face translator">
+    <div class="f2fhalf f2f0">
+      <button type="button" class="f2fmic" id="f2fmic0" aria-label="Talk"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="f2ftext">
+        <div class="f2fhead"><b id="f2flang0"></b><span class="f2fstat" id="f2fstat0"></span></div>
+        <p class="f2fsmall" id="f2fsmall0"></p>
+        <p class="f2fbig" id="f2fbig0" aria-live="polite"></p>
+        <p class="f2fhint" id="f2fhint0"></p>
+      </div>
+    </div>
+    <div class="f2fmid">
+      <button type="button" class="f2fround" id="f2fclose" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="f2fpair" id="f2fpair"></button>
+      <button type="button" class="f2fround" id="f2fswap" aria-label="Swap sides"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v15M3.5 15.5 7 19l3.5-3.5M17 20V5M13.5 8.5 17 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="f2fround" id="f2fspeak" aria-label="Read translations out loud" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="f2fhalf f2f1">
+      <button type="button" class="f2fmic" id="f2fmic1" aria-label="Talk"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="f2ftext">
+        <div class="f2fhead"><b id="f2flang1"></b><span class="f2fstat" id="f2fstat1"></span></div>
+        <p class="f2fsmall" id="f2fsmall1"></p>
+        <p class="f2fbig" id="f2fbig1" aria-live="polite"></p>
+        <p class="f2fhint" id="f2fhint1"></p>
+      </div>
+    </div>
+</div>
+<div class="wrap">
+  <p class="note warn" id="note">Starting… If no code appears in a few seconds, this page isn't running. Open it from its web link. If you opened this file from a zip, choose "Extract All" first, or use cher-standalone.html.</p>
+
+  <p class="maint" id="maint" role="status" hidden></p>
+  <div class="waiting" id="waiting" hidden>
+    <strong id="waitingcount">Files ready to send</strong>
+    <span>Connect to a device and they'll send automatically.</span>
+    <button class="quiet" id="clearwaiting">Cancel</button>
+  </div>
+
+  <!-- Start: you, your code, join someone -->
+  <section id="pair" class="stack">
+    <div class="toprow"><span class="brand"><img src="icons/icon-192.png" alt="" width="34" height="34"><span>Telegrf</span></span><button type="button" class="gear" id="settingsbtn2" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
+    <div class="savecard" id="savecard" hidden><span id="savetext"></span><div class="row"><button type="button" id="savedo">Save</button><button type="button" class="quiet" id="saveno">Not now</button></div></div>
+    <div class="card mecard" id="mecard">
+      <div class="merow">
+        <label class="avatar" id="mypick">
+        <img id="myphoto" alt="Your photo" hidden>
+        <svg class="ph" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <input type="file" id="photofile" accept="image/*" aria-label="Add your photo">
+      </label>
+        <div class="mefields">
+          <label for="myname" class="lbl">Your name</label>
+          <input id="myname" type="text" maxlength="30" placeholder="Add your name" autocomplete="nickname" enterkeyhint="done">
+          <p class="mehint" id="mehint">Add your name and photo so people know who they're talking to.</p>
+          <button type="button" class="link" id="removephoto" hidden>Remove photo</button>
+        </div>
+      </div>
+      <div class="melang"><label for="mylang" class="lbl">Your language</label><select id="mylang" class="langsel"></select></div>
+    </div>
+    <div class="card startcard" id="startcard" hidden>
+      <div class="starthead"><p class="label">Getting started</p><button type="button" class="link" id="starthide">Hide</button></div>
+      <ol class="steps">
+        <li><button type="button" class="step" id="st1"><span class="stck" aria-hidden="true"></span><span class="sttx"><b>Add your name and photo</b><small>So people know who's calling. Tap the circle for a photo.</small></span></button></li>
+        <li><button type="button" class="step" id="st2"><span class="stck" aria-hidden="true"></span><span class="sttx"><b>Connect with someone</b><small>Send them your code below, or type their code under Join someone. Works on any Wi‑Fi or mobile data.</small></span></button></li>
+        <li><button type="button" class="step" id="st3"><span class="stck" aria-hidden="true"></span><span class="sttx"><b>Save them to your contacts</b><small>When the call ends, tap Save and check their name. Next time just call them, no code needed.</small></span></button></li>
+      </ol>
+      <button type="button" class="quiet" id="starthelp">How Telegrf works</button>
+    </div>
+    <div class="card">
+      <p class="label">Your code</p>
+      <div class="coderow">
+        <p class="code wait" id="mycode" aria-live="polite">··· ···</p>
+        <div class="qr" id="qr" hidden></div>
+      </div>
+      <p class="hint" id="pairhint">Share this code, or let them scan it. Works on any Wi‑Fi or mobile data.</p>
+      <div class="row"><button class="quiet" id="copylink" hidden>Copy invite link</button></div>
+      <div class="numrow" id="numrow" hidden><span class="numlbl">Your number</span><strong id="mynum"></strong><button type="button" class="quiet" id="sharenum">Share</button>
+        <div class="numlinks"><button type="button" class="link warnlink" id="numprotect" hidden>Protect my number</button><button type="button" class="link oklink" id="numsafe" hidden>✓ Protected</button><button type="button" class="link" id="nummanage">Manage</button><button type="button" class="link" id="numrestore">Restore a saved number</button></div></div>
+    </div>
+    <div class="or">or</div>
+    <div class="card">
+      <label class="label" for="theircode">Join someone</label>
+      <input type="tel" id="theircode" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="000 000">
+      <button id="connect">Connect</button>
+    </div>
+
+    <div class="actcard" id="actcard">
+      <div class="actgo"><button type="button" class="goactive" id="goactive"><span class="livedot" aria-hidden="true"></span><span>Showtime</span></button><button type="button" class="gobroadcast" id="gobroadcast"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M5.5 15.5h8M5.5 12.5h4"/><circle cx="17.5" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg><span>Broadcast</span></button></div>
+      <p class="hint">Go live with your camera. Anyone with your code or link can watch and chat, up to {0} people.</p>
+      <p class="hint bchint2">Broadcast looks like a TV news show: name bars, Breaking News banners, a ticker, captions, a teleprompter and recording.</p>
+    </div>
+    <div class="card offcard" id="offcard" hidden>
+      <div class="offcardrow"><span class="offico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="15" rx="2.5"/><path d="M10 7V2.5M10 11h4M10 14h4"/><path d="M3.5 9.5a7 7 0 0 0 0 7M20.5 9.5a7 7 0 0 1 0 7"/></svg></span>
+      <div><p class="label">Offline walkie-talkie</p><p class="offsub">Talk to Telegrf phones near you with no internet or signal. Great for job sites, events and outages.</p></div></div>
+      <button type="button" id="offopen">Open walkie-talkie</button>
+    </div>
+
+    <div class="savecard" id="protectcard" hidden><span>Keep your number and contacts safe, even if you clear your browser or get a new phone.</span><div class="row"><button type="button" id="protectdo">Protect</button><button type="button" class="quiet" id="protectlater">Not now</button></div></div>
+    <div class="savecard tipcard" id="iostip" hidden><span>On iPhone, Safari can erase your number and contacts after about a week without using Telegrf. To keep them, add Telegrf to your Home Screen: tap Share, then "Add to Home Screen".</span><div class="row"><button type="button" class="quiet" id="iostipok">Got it</button></div></div>
+    <div class="roombar" id="roombar" hidden>
+      <div class="roombarinfo"><strong id="roombarname"></strong><span id="roombartext"></span></div>
+      <button type="button" class="quiet" id="roombarshare">Invite</button>
+      <button type="button" class="quiet danger" id="roombarleave">Leave room</button>
+    </div>
+    <div class="card" id="roomscard">
+      <div class="cardhead"><p class="label">Rooms</p><button type="button" class="link" id="newroom">New room</button></div>
+      <ul class="rooms" id="roomlist"></ul>
+      <p class="hint" id="norooms">A room is a standing hangout for your group. Share its link once; anyone with it can drop in whenever someone's there. Up to 6 people.</p>
+    </div>
+    <div class="card" id="contactscard" hidden>
+      <div class="cardhead"><p class="label">Contacts</p><button type="button" class="link" id="addcontact">Add contact</button></div>
+      <button type="button" class="setlink" id="openbook" hidden><span id="openbooktext">All contacts</span><span aria-hidden="true">›</span></button>
+      <ul class="contacts" id="contactlist" hidden></ul>
+      <p class="hint" id="nocontacts">After a call, save people here to call them again without a code. Or give them your number.</p>
+    </div>
+    <p class="fineprint">No account needed. Your photo and name stay on this device and are only shown to the people you connect with.</p>
+  </section>
+
+  <!-- Connected -->
+  <section id="session" class="stack" hidden>
+    <div class="peer">
+      <button type="button" class="gear bookbtn" id="bookbtn" aria-label="Contacts" title="Contacts"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 4.5h11.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="11" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.2 16.2c.7-2 2.1-3 3.8-3s3.1 1 3.8 3M3.5 8h3M3.5 12h3M3.5 16h3M21 8v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <span class="pill" id="sesspill" role="button" tabindex="0" title="Connection details"><span class="dot"></span><span id="peername">Connected</span></span>
+      <button type="button" class="waitpill" id="waitpill" hidden><span aria-hidden="true">👥</span><span id="waitcount"></span></button>
+      <button type="button" class="gear addbtn" id="addbtn" aria-label="Add people to this call" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="gear" id="settingsbtn" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div class="stage" id="stage">
+      <img id="theirphoto" alt="" hidden>
+      <video id="theirvideo" playsinline autoplay hidden></video>
+      <div class="initials" id="theirinitials" aria-hidden="true"></div>
+      <span class="badge trbadge" id="trbadge" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 5 8M10 5c-.5 4-3 7.5-6 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 21l4-10 4 10M13.5 17.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="trbadgetext"></span>
+      </span>
+      <span class="badge talkbadge" id="talkbadge" hidden>
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        Talking
+      </span>
+      <div class="who"><strong id="theirname">Connected</strong><span id="theirdevice"></span></div>
+      <button type="button" class="vidstart" id="vidstart" hidden aria-label="Start video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 10.5 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Video</span></button>
+      <div class="vidask" id="vidask" hidden>
+        <p id="vidasktext"></p>
+        <div class="vidaskrow"><button type="button" id="vaskcam">Turn on camera</button><button type="button" id="vaskaudio" class="ghost">Just audio</button><button type="button" id="vaskno" class="ghost">Decline</button></div>
+      </div>
+      <div class="vidbar" id="vidbar" hidden>
+        <button type="button" class="vbtn2" id="vmic" aria-label="Microphone" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" class="vbtn2" id="vcam" aria-label="Camera" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 10.5 5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="vbtn2" id="vfx" aria-label="Effects" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5 13.6 9 19 10.5 13.6 12 12 17.5 10.4 12 5 10.5 10.4 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z" fill="currentColor"/></svg></button>
+        <button type="button" class="vbtn2" id="vflip" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="vbtn2" id="vfull" aria-label="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="vbtn2" id="vdoc" aria-label="Show a document" title="Show a document"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z"/><path d="M14 2.5V7h4.5M8 12h8M8 15.5h8M8 19h5"/></svg></button>
+        <button type="button" class="vbtn2" id="vpoint" aria-label="Point on video" title="Point on video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
+        <button type="button" class="vbtn2 vend" id="vend" aria-label="End video"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 13.5c4.7-4.2 12.3-4.2 17 0l-2 2.6-3.4-1.4v-2.4c-2-.6-4.2-.6-6.2 0v2.4l-3.4 1.4Z" fill="currentColor"/></svg></button>
+      </div>
+      <label class="pip" id="pip">
+        <video id="myvideo" playsinline autoplay muted hidden></video>
+        <img id="pipphoto" alt="" hidden>
+        <svg class="ph" viewBox="0 0 96 128" aria-hidden="true"><circle cx="48" cy="50" r="22" fill="currentColor" fill-opacity=".3"/><path d="M8 128c3-34 19-50 40-50s37 16 40 50Z" fill="currentColor" fill-opacity=".3"/></svg>
+        <span>You</span>
+        <input type="file" id="pipfile" accept="image/*" aria-label="Change your photo">
+      </label>
+    </div>
+    <div class="tiles" id="tiles" hidden></div>
+    <div class="gvid" id="gvid" hidden></div>
+    <p class="sr-only" id="talking" aria-live="polite"></p>
+    <button type="button" class="quiet" id="soundon" hidden>Tap to turn on sound</button>
+
+    <div class="chat">
+      <div class="chathead">
+        <p class="privacy">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Messages go straight to the other device and are never saved.
+        </p>
+      </div>
+      <ol class="msgs" id="msgs" aria-live="polite" aria-label="Messages"></ol>
+      <button type="button" class="newmsgs" id="newmsgs" hidden>↓ New messages</button>
+      <p class="typing" id="typing" hidden></p>
+      <div class="replybar" id="replybar" hidden>
+        <div class="replyinfo"><b id="replywho"></b><span id="replytext"></span></div>
+        <button type="button" class="icon-btn replyclose" id="replyclose" aria-label="Cancel reply">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form class="composer" id="composer">
+        <label class="icon-btn attach" title="Send a photo or file">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.5 11.5 12 20a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input type="file" id="attach" multiple aria-label="Send a photo or file">
+        </label>
+        <button type="button" class="icon-btn cambtn" id="cambtn" aria-label="Camera" title="Camera" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <div class="rec" id="rec" hidden>
+          <button type="button" class="icon-btn reccancel" id="reccancel" aria-label="Cancel voice note">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="rec-dot" aria-hidden="true"></span>
+          <span class="rec-time" id="rectime">0:00</span>
+          <span class="rec-label">Recording… tap send when done</span>
+        </div>
+        <button type="button" class="icon-btn livebtn" id="livebtn" aria-label="Live reactions" title="Live reactions"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10 3.5 11.7 8.8 17 10.5 11.7 12.2 10 17.5 8.3 12.2 3 10.5 8.3 8.8Z" fill="currentColor"/><path d="M18 13.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="currentColor"/><path d="M18.5 2.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="currentColor"/></svg></button>
+        <div class="attmenu" id="attmenu" hidden><button type="button" id="attfile"><span aria-hidden="true">📎</span>Photo or file</button><button type="button" id="atttype"><span aria-hidden="true">🎙️</span>Talk to type</button><button type="button" id="attvo"><span aria-hidden="true">①</span>View-once photo</button><button type="button" id="attpoll"><span aria-hidden="true">📊</span>Poll</button><button type="button" id="attgame"><span aria-hidden="true">🎮</span>Game</button><button type="button" id="attpay"><span aria-hidden="true">💵</span>Request money</button><button type="button" id="attquick" hidden><span aria-hidden="true">⚡</span>Quick replies</button></div>
+        <textarea id="msgbox" rows="1" maxlength="5000" placeholder="Connecting…" aria-label="Message" enterkeyhint="send" autocomplete="off" disabled></textarea>
+        <button type="button" class="icon-btn mic" id="mic" aria-label="Record a voice note" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="submit" class="icon-btn send" id="sendmsg" aria-label="Send message" disabled>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <div class="livetray" id="livetray" role="group" aria-label="Live reactions" hidden></div>
+    </div>
+
+    <div class="livecol" id="livecol">
+      <button type="button" class="lbtn lleave" id="livleave" aria-label="Leave"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="lbtn" id="livfiles" aria-label="More"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="ldot" id="livfilesdot" hidden></span></button>
+      <div class="talkbar" id="talkbar" hidden>
+        <button type="button" class="chirp" id="chirp" aria-label="Beep: alert the other device">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 2.5 6.5h-17C4.5 15.5 6 14 6 10ZM10 19.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Beep</span>
+        </button>
+        <button type="button" class="ptt" id="ptt">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 2.5V7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="6" y="7" width="12" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 11h5M9.5 14h5M9.5 17h2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span id="pttlabel">Hold to talk</span>
+        </button>
+      </div>
+    </div>
+
+    <label class="drop" id="drop">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <strong>Choose files to send</strong>
+      <span>Photos, videos, documents, apps. Any size.</span>
+      <input type="file" id="files" multiple>
+    </label>
+  </section>
+
+  <div class="listhead" id="listhead" hidden>
+    <h2>Files</h2>
+    <button type="button" class="quiet" id="clearhist" hidden>Clear history</button>
+  </div>
+  <ul class="list" id="list"></ul>
+
+  <div class="leave" id="leavewrap" hidden>
+    <button type="button" class="endcall" id="disconnect" aria-label="Leave">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 14.5c5-4.7 13-4.7 18 0l-2.2 2.6-3.6-1.4V13a12 12 0 0 0-6.4 0v2.7l-3.6 1.4Z" fill="currentColor"/></svg>
+    </button>
+    <span aria-hidden="true">Leave</span>
+  </div>
+
+  <!-- Showtime (was Active): going live -->
+  <section class="actview" id="actview" hidden aria-label="Showtime">
+    <video id="actvideo" playsinline autoplay muted></video>
+    <div class="actnovideo" id="actnovideo" hidden><span class="actbig" id="actbig"></span><span id="actwait">Connecting to the stream…</span></div>
+    <div class="actshade" aria-hidden="true"></div>
+    <div class="acttop">
+      <button type="button" class="actwho" id="actwho"><span class="actav" id="actav"></span><span class="actname" id="actname"></span></button>
+      <span class="actbadge">Showtime</span>
+      <button type="button" class="actcount" id="actcount" aria-label="People watching"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><b id="actn"></b></button>
+      <button type="button" class="actx" id="actclose" aria-label="End"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <button type="button" class="actcodechip" id="actcodechip" hidden></button>
+    <div class="actinvite" id="actinvite" hidden>
+      <p class="actinvh">Invite people to watch</p>
+      <p class="actcode" id="actcode"></p>
+      <div class="actinvrow"><button type="button" id="actshare">Share link</button><button type="button" class="ghost" id="actinvclose">Hide</button></div>
+      <label class="actasklbl"><input type="checkbox" id="actask" checked> <span>Ask me before people watch</span></label>
+    </div>
+    <button type="button" class="actsound" id="actsound" hidden>Tap to turn on sound</button>
+    <div class="acthearts" id="acthearts" aria-hidden="true"></div>
+    <ul class="actmsgs" id="actmsgs" aria-live="polite"></ul>
+    <form class="actbar" id="actform" autocomplete="off">
+      <input id="actbox" type="text" maxlength="300" placeholder="Comment" aria-label="Comment" enterkeyhint="send">
+      <button type="button" class="actbtn actbcbtn" id="actbc" aria-label="Broadcast controls" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M5.5 15.5h8M5.5 12.5h4"/><circle cx="17.5" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" class="actbtn" id="actfx" aria-label="Effects" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5 13.6 9 19 10.5 13.6 12 12 17.5 10.4 12 5 10.5 10.4 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z" fill="currentColor"/></svg></button>
+      <button type="button" class="actbtn" id="actflip" aria-label="Switch camera" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z M9.5 13a2.5 2.5 0 0 1 4.6-1.4M14.5 13.8a2.5 2.5 0 0 1-4.6 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="actbtn" id="actmic" aria-label="Microphone" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="actbtn actheart" id="actheart" aria-label="Send a heart"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5S3.5 15.3 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6c0 6.1-8.5 11.3-8.5 11.3Z" fill="currentColor"/></svg></button>
+    </form>
+    <div class="actended" id="actended" hidden><p id="actendtext">This Showtime stream has ended.</p><button type="button" id="actback">Back</button></div>
+  </section>
+
+  <section class="bcbox" id="bcbox" hidden role="dialog" aria-modal="true" aria-labelledby="bcbox-h">
+    <div class="bcbhead"><h2 id="bcbox-h">Broadcast</h2><span class="bcrecdot" id="bcrecdot" hidden>REC</span>
+      <div class="xbtns"><button type="button" class="xbtn" id="bcmin" aria-label="Minimize"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span>Minimize</span></button><button type="button" class="xbtn xclose2" id="bcx" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Close</span></button></div></div>
+    <div class="bcstage" id="bcstage"></div>
+    <div class="bcbbar"><button type="button" id="bcctl">Broadcast controls</button><button type="button" class="quiet" id="bcprm">Teleprompter</button></div>
+    <p class="bcnote">Only you see this view. Everyone in the call is asked before anything is recorded.</p>
+  </section>
+  <div class="docpill bcpill" id="bcpill" hidden><button type="button" class="pillopen" id="bcpillgo"><span>Broadcast</span></button><button type="button" class="pillx" id="bcpillx" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="sheetwrap" id="addpeople" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="addpeople-h">
+      <div class="sheethead">
+        <h2 id="addpeople-h">Add people</h2>
+        <button type="button" class="gear" id="addclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <p class="sheetsub" id="addcount"></p>
+      <div id="addcodebox" class="addcode">
+        <p class="sheetsub">On the new person's device, open Telegrf and type this code, or scan the square. Everyone in the call connects to them automatically.</p>
+        <div class="coderow">
+          <p class="code" id="mycode2">··· ···</p>
+          <div class="qr" id="qr2" hidden></div>
+        </div>
+        <div class="row"><button class="quiet" id="copylink2" hidden>Copy invite link</button></div>
+      </div>
+      <p class="note" id="addfull" hidden></p>
+    </div>
+  </div>
+
+  <div class="sheetwrap" id="sendto" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sendto-h">
+      <div class="sheethead"><h2 id="sendto-h">Send to…</h2></div>
+      <p class="sheetsub" id="sendto-sub"></p>
+      <div class="picklist" id="sendto-list"></div>
+      <button type="button" id="sendto-go">Send to everyone</button>
+      <button type="button" class="quiet" id="sendto-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div class="sheetwrap" id="settings" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-h">
+      <div class="sheethead">
+        <h2 id="settings-h">Settings</h2>
+        <button type="button" class="gear" id="settingsclose" aria-label="Close settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <label class="switchrow langpick" for="mylang2"><span><strong>Your language</strong><small>The app and everyone's messages show in this language</small></span><select id="mylang2"></select></label>
+      <label class="switchrow langpick" for="pref-mode"><span><strong>Account type</strong><small>Business adds a business profile and a waiting room</small></span><select id="pref-mode"><option value="personal">Personal</option><option value="business">Business</option></select></label>
+      <label class="switchrow" for="pref-translate"><span><strong>Translate messages</strong><small id="trnote">Turn off to see every message exactly as written</small></span><input type="checkbox" id="pref-translate" role="switch"></label>
+      <details class="setgroup" id="hshead" open><summary class="setsum"><span>Help and support</span></summary>
+        <button type="button" class="setlink" id="hsguide">User guide<span aria-hidden="true">›</span></button>
+        <button type="button" class="setlink" id="hsfix">Fix a problem<span aria-hidden="true">›</span></button>
+        <button type="button" class="setlink" id="hsreport">Report a problem or idea<span aria-hidden="true">›</span></button>
+        <button type="button" class="setlink" id="hsmine">My requests<b class="hsdot" id="hsminedot" hidden></b><span aria-hidden="true">›</span></button>
+        <a class="setlink" id="hsmail" href="mailto:brianray@panthalabs.com?subject=Telegrf%20support">Email support<span aria-hidden="true">›</span></a>
+      </details>
+      <details class="setgroup"><summary class="setsum"><span>Sounds and alerts</span></summary>
+        <label class="switchrow" for="pref-beep"><span><strong>Beep sound</strong><small>When someone beeps you</small></span><input type="checkbox" id="pref-beep" role="switch"></label>
+        <label class="switchrow" for="pref-text"><span><strong>Message sound</strong><small>When a message, photo or reaction arrives</small></span><input type="checkbox" id="pref-text" role="switch"></label>
+        <label class="switchrow" for="pref-door" id="doorrow"><span><strong>Join and leave sounds</strong><small>A door opens when someone joins and closes when they leave</small></span><input type="checkbox" id="pref-door" role="switch"></label>
+        <label class="switchrow" for="pref-vibrate"><span><strong>Vibrate</strong><small id="vibnote">For beeps and new messages</small></span><input type="checkbox" id="pref-vibrate" role="switch"></label>
+        <div class="volrows" id="volrows"></div>
+        <div class="row testsounds"><button type="button" class="quiet" id="testbeep">Play beep</button><button type="button" class="quiet" id="testtext">Play message sound</button><button type="button" class="quiet" id="testdoor">Play door sounds</button></div>
+      </details>
+      <details class="setgroup biz-only bizsec"><summary class="setsum"><span>Business profile</span></summary>
+          <p class="hint sethint">Shown to people who connect with you. Your photo is your logo.</p>
+          <label class="lbl" for="bizname">Business name</label><input id="bizname" class="ctinput" type="text" maxlength="40" autocomplete="organization" placeholder="Fresh Cuts Barbershop">
+          <label class="lbl" for="bizkind">What you do</label><input id="bizkind" class="ctinput" type="text" maxlength="40" autocomplete="off" placeholder="Barber">
+          <label class="lbl" for="bizhours">Hours</label><input id="bizhours" class="ctinput" type="text" maxlength="60" autocomplete="off" placeholder="Mon–Sat 9am–6pm">
+          <label class="lbl" for="bizweb">Website (optional)</label><input id="bizweb" class="ctinput" type="url" maxlength="80" autocomplete="url" placeholder="freshcuts.com">
+          <label class="lbl" for="bizsvc">Services and prices (optional)</label><textarea id="bizsvc" class="ctinput bizta" rows="4" maxlength="800" autocomplete="off" placeholder="Haircut – $25&#10;Beard trim – $15&#10;Kids cut – $18"></textarea>
+          <p class="hint sethint">One per line, up to 12. Customers see this list when they connect.</p>
+          <label class="lbl" for="bizgreet">Greeting message (optional)</label><textarea id="bizgreet" class="ctinput bizta" rows="2" maxlength="300" autocomplete="off" placeholder="Thanks for calling Fresh Cuts! How can we help?"></textarea>
+          <p class="hint sethint">Sent automatically in the chat when a customer connects to you.</p>
+          <label class="lbl" for="bizquick">Quick replies (optional)</label><textarea id="bizquick" class="ctinput bizta" rows="4" maxlength="3000" autocomplete="off" placeholder="We're open Mon–Sat 9am–6pm.&#10;Walk-ins welcome, or book a time with us.&#10;Thanks! See you soon."></textarea>
+          <p class="hint sethint">One per line, up to 20. In a chat, tap the paperclip, then Quick replies.</p>
+          <div class="ctbtns"><button type="button" id="bizposter">Make my QR poster</button><button type="button" class="quiet" id="bizsched">Schedule a call</button></div>
+          <label class="switchrow" for="pref-wait"><span><strong>Waiting room</strong><small>While you're on a call, new callers wait in line instead of being turned away</small></span><input type="checkbox" id="pref-wait" role="switch"></label>
+      </details>
+      <details class="setgroup"><summary class="setsum"><span>Get paid</span></summary>
+        <p class="hint sethint">For money requests in chats. Only shared when you send a request.</p>
+        <label class="payrow" for="pay-cash"><span>Cash App</span><input id="pay-cash" class="ctinput" type="text" autocomplete="off" placeholder="$cashtag" maxlength="40"></label>
+        <label class="payrow" for="pay-venmo"><span>Venmo</span><input id="pay-venmo" class="ctinput" type="text" autocomplete="off" placeholder="@username" maxlength="40"></label>
+        <label class="payrow" for="pay-paypal"><span>PayPal</span><input id="pay-paypal" class="ctinput" type="text" autocomplete="off" placeholder="paypal.me name" maxlength="40"></label>
+      </details>
+      <details class="setgroup"><summary class="setsum"><span>App lock</span></summary>
+        <label class="switchrow" for="pref-lock"><span><strong>Lock Telegrf with a code</strong><small id="locknote">Keeps your contacts and number private. They're stored encrypted, and opening Telegrf needs your code.</small></span><input type="checkbox" id="pref-lock" role="switch"></label>
+        <div id="lockrows" hidden>
+          <label class="switchrow langpick" for="pref-lockafter"><span><strong>Lock after</strong><small>Never locks in the middle of a call</small></span><select id="pref-lockafter"><option value="0">Right away</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></label>
+          <label class="switchrow" for="pref-lockbio" id="lockbiorow" hidden><span><strong>Use Face ID or fingerprint</strong><small>Unlock without typing your code</small></span><input type="checkbox" id="pref-lockbio" role="switch"></label>
+          <button type="button" class="setlink" id="lockchange">Change lock code<span aria-hidden="true">›</span></button>
+        </div>
+      </details>
+      <details class="setgroup"><summary class="setsum"><span>Look</span></summary>
+        <label class="switchrow langpick" for="pref-theme"><span><strong>Light or dark</strong><small>Automatic follows your phone's setting</small></span><select id="pref-theme"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      </details>
+      <div id="ringrows" hidden>
+        <details class="setgroup"><summary class="setsum"><span>Your number and ringing</span></summary>
+            <h3 class="sethead">Your number</h3>
+            <button type="button" class="setlink" id="numrowsettings">Your number, backup and moving phones<span aria-hidden="true">›</span></button>
+            <h3 class="sethead">Ringing</h3>
+            <label class="switchrow" for="pref-ring"><span><strong>Ring me when Telegrf is closed</strong><small id="ringnote">People with your number can ring this phone, even when Telegrf is closed.</small></span><input type="checkbox" id="pref-ring" role="switch"></label>
+            <label class="switchrow langpick" for="pref-who"><span><strong>Who can ring you</strong><small>People you block can never ring you</small></span><select id="pref-who"><option value="anyone">Anyone with your number</option><option value="contacts">Only your contacts</option></select></label>
+        </details>
+      </div>
+      <details class="setgroup"><summary class="setsum"><span>About</span></summary>
+        <a class="setlink legallink" href="https://telegrf.com/terms" target="_blank" rel="noopener">Terms of Service<span aria-hidden="true">›</span></a>
+        <a class="setlink legallink" href="https://telegrf.com/privacy" target="_blank" rel="noopener">Privacy Policy<span aria-hidden="true">›</span></a>
+      </details>
+    </div>
+  </div>
+
+  <footer>
+    <p id="install" hidden><button class="quiet" id="installbtn">Install on this device</button></p>
+    <p id="iosinstall" hidden>To add this app to your home screen, tap the Share button, then "Add to Home Screen."</p>
+    <p class="legal"><button type="button" class="linkbtn" id="helplink">Help and support</button> · <a class="legallink" href="https://telegrf.com/terms" target="_blank" rel="noopener">Terms of Service</a> · <a class="legallink" href="https://telegrf.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>
+    <p class="ver">Version 122</p>
+  </footer>
+</div>
+
+  <button type="button" class="vidtoast" id="vidtoast" hidden></button>
+  <div class="tourring" id="tourring" hidden aria-hidden="true"></div>
+  <div class="tour" id="tour" hidden role="dialog" aria-live="polite" aria-label="Tips"><p id="tourtext"></p><div class="tourrow"><span id="tourstep"></span><button type="button" class="quiet" id="tourskip">Skip</button><button type="button" id="tournext">Next</button></div></div>
+  <div class="sheetwrap" id="asksheet" hidden>
+    <div class="sheet asksheet" role="dialog" aria-modal="true" aria-labelledby="askh">
+      <div class="askwho"><span class="askav" id="askav" aria-hidden="true"></span><div><h2 id="askh"></h2><p id="askdev"></p><p class="askvpn" id="askvpn" hidden>Connecting through a VPN or data center</p></div></div>
+      <div class="askbtns">
+        <button type="button" id="askyes">Accept</button>
+        <button type="button" id="askno" class="ghost">Decline</button>
+      </div>
+      <button type="button" class="link askblock" id="askblock">Decline and block this device</button>
+    </div>
+  </div>
+  <div class="sheetwrap" id="personsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ps-h">
+      <div class="sheethead"><h2 id="ps-h"></h2><button type="button" class="gear" id="psclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div class="psnumrow" id="psnumrow" hidden><span>Telegrf number</span><strong id="psnum"></strong><button type="button" class="quiet" id="pssave">Save to contacts</button></div>
+      <div class="safety">
+        <strong>Safety code</strong>
+        <p class="code" id="pscode">··· ··· ··· ···</p>
+        <small>Compare this number with the one on their screen, out loud or in person. If they match, nobody else is in the middle of your conversation.</small>
+      </div>
+      <div class="psbtns">
+        <button type="button" class="quiet" id="psreport">Report</button>
+        <button type="button" class="quiet danger" id="psblock">Block</button>
+      </div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="filesheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fs-h">
+      <div class="sheethead"><h2 id="fs-h">Files</h2><button type="button" class="gear" id="fsclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div class="filesbody" id="filesbody"></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="numsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ns-h">
+      <div class="sheethead"><h2 id="ns-h">Your number</h2><button type="button" class="gear" id="nsclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="nsnum" id="ns-num"></p>
+      <p class="nsstatus" id="ns-status"></p>
+      <p class="nsnote" id="ns-note" role="status" hidden></p>
+      <div class="nsbtns">
+        <button type="button" id="ns-passkey">Protect with Face ID or fingerprint</button>
+        <button type="button" class="quiet" id="ns-makecode">Make a backup code</button>
+        <button type="button" class="quiet" id="ns-move">Move my number to a new phone</button>
+        <button type="button" class="quiet" id="ns-restoreopen">Restore a saved number</button>
+        <button type="button" class="quiet danger" id="ns-new">Get a new number</button>
+      </div>
+      <div class="nsbox" id="ns-code" hidden>
+        <p id="ns-codeh"></p>
+        <p class="nscode" id="ns-codetext"></p>
+        <div class="nsqr" id="ns-qr" hidden></div>
+        <button type="button" class="quiet" id="ns-copycode">Copy</button>
+      </div>
+      <div class="nsbox" id="ns-restore" hidden>
+        <button type="button" id="ns-restorepk">Use my passkey</button>
+        <label class="lbl" for="ns-codein">Or type your backup code</label>
+        <input id="ns-codein" class="ctinput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="XXXXX-XXXXX-XXXXX-XXXXX">
+        <button type="button" class="quiet" id="ns-restorecode">Restore</button>
+      </div>
+      <div class="nsbox warnbox" id="ns-confirm" hidden>
+        <p id="ns-restoreq"></p>
+        <div class="row"><button type="button" id="ns-restoreyes">Restore</button><button type="button" class="quiet" id="ns-restoreno">Cancel</button></div>
+      </div>
+      <div class="nsbox warnbox" id="ns-newconfirm" hidden>
+        <p>Your current number will stop working, and people who have it won't be able to reach you. Your contacts stay. Get a new number?</p>
+        <div class="row"><button type="button" class="dangerbtn" id="ns-newyes">Get a new number</button><button type="button" class="quiet" id="ns-newno">Cancel</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="book" id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bk-h">
+    <div class="bookhead"><button type="button" class="gear" id="bookclose" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="bk-h">Contacts</h2><button type="button" class="gear" id="bookadd" aria-label="Add contact"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <input type="search" class="booksearch" id="booksearch" placeholder="Search names or numbers" aria-label="Search contacts" autocomplete="off">
+    <div class="booktags" id="booktags" hidden role="group" aria-label="Show contacts with this label"></div>
+    <div class="bookbody"><ol class="booklist" id="booklist"></ol><nav class="bookidx" id="bookidx" aria-label="Jump to letter"></nav></div>
+    <p class="hint bookempty" id="bookempty" hidden>No contacts yet. After a call, save people here to call them again without a code. Or tap + to add someone's Telegrf number.</p>
+  </div>
+  <div class="sheetwrap" id="contactsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ct-h">
+      <div class="sheethead"><h2 id="ct-h">Add contact</h2><button type="button" class="gear" id="ctclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <label class="avatar ctav" id="ctpick"><img id="ctphoto" alt="" hidden><svg class="ph" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><input type="file" id="ctfile" accept="image/*" aria-label="Add a photo for this contact"></label>
+      <p class="hint" id="cthint" hidden>They didn't add a name. Type what you call them, so you know who it is next time.</p>
+      <label class="lbl" for="ctname">Name</label>
+      <input id="ctname" class="ctinput" type="text" maxlength="40" autocomplete="off" placeholder="Their name">
+      <button type="button" class="ctnow" id="ctnow" hidden></button>
+      <label class="lbl" for="ctnum">Telegrf number</label>
+      <input id="ctnum" class="ctinput" type="tel" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="0000 0000">
+      <label class="lbl" for="cttag">Label</label>
+      <select id="cttag" class="ctinput"><option value="">No label</option><option value="new">New customer</option><option value="regular">Regular</option><option value="vip">VIP</option><option value="paid">Paid</option><option value="owes">Owes money</option><option value="follow">Follow up</option><option value="work">Work</option><option value="family">Family</option><option value="friend">Friend</option></select>
+      <label class="lbl" for="ctnote">Private note</label>
+      <textarea id="ctnote" class="ctinput bizta" rows="2" maxlength="300" autocomplete="off" placeholder="Only you see this. For example: prefers mornings, allergic to latex"></textarea>
+      <div class="ctbtns"><button type="button" id="ctsave">Save</button><button type="button" class="quiet" id="ctcall">Call</button><button type="button" class="quiet" id="ctsched">Schedule a call</button><button type="button" class="quiet danger" id="ctremove">Remove</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="schedsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sched-h">
+      <div class="sheethead"><h2 id="sched-h">Schedule a call</h2><button type="button" class="gear" id="schedclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint" id="schedwho">Send a calendar invite. At that time they tap the link in it to call you.</p>
+      <div class="schedrow"><label class="lbl" for="scheddate">Day<input id="scheddate" class="ctinput" type="date"></label><label class="lbl" for="schedtime">Time<input id="schedtime" class="ctinput" type="time" step="300"></label></div>
+      <label class="lbl" for="schedlen">Length</label>
+      <select id="schedlen" class="ctinput"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 minutes</option></select>
+      <label class="lbl" for="schednote">What it's about (optional)</label>
+      <input id="schednote" class="ctinput" type="text" maxlength="80" autocomplete="off" placeholder="Consultation">
+      <p class="nsnote warn" id="schederr" hidden></p>
+      <div class="ctbtns"><button type="button" id="schedsend">Send invite</button><button type="button" class="quiet" id="schedmine">Add to my calendar</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="namesheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="name-h">
+      <h2 id="name-h">What's your name?</h2>
+      <p class="hint">So the people you talk to know who you are, and can save you to their contacts. It stays on this device and is only shown to people you connect with.</p>
+      <div class="nsrow"><label class="avatar ctav" id="nspick"><img id="nsphoto" alt="" hidden><svg class="ph" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 8h3l2-2.5h6L17 8h3v11H4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><input type="file" id="nsfile" accept="image/*" aria-label="Add your photo"></label>
+      <input id="nsname" class="ctinput" type="text" maxlength="30" autocomplete="nickname" placeholder="Your name" enterkeyhint="done"></div>
+      <div class="askbtns"><button type="button" class="quiet" id="nsskip">Not now</button><button type="button" id="nssave">Save</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="moresheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="more-h">
+      <div class="sheethead"><h2 id="more-h">More</h2><button type="button" class="gear" id="moreclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <h3 class="morehead">Share</h3>
+      <div class="moregrid" id="moregrid">
+        <button type="button" class="moretile" id="mfiles"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg><span>Files</span><i class="ldot" id="mfilesdot" hidden></i></button>
+        <button type="button" class="moretile" id="mdoc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z"/><path d="M14 2.5V7h4.5M8 12h8M8 15.5h8M8 19h5"/></svg><span>Show a document</span></button>
+        <button type="button" class="moretile" id="mshare"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4M12 13V7.5M9.5 10 12 7.5 14.5 10"/></svg><span>Share screen</span></button>
+        <button type="button" class="moretile" id="mwatch"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M10 9v5l4.5-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg><span>Watch together</span></button>
+        <button type="button" class="moretile" id="mfull" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+      </div>
+      <h3 class="morehead">Work and class</h3>
+      <div class="moregrid">
+        <button type="button" class="moretile" id="mpoint"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span>Point on video</span></button>
+        <button type="button" class="moretile" id="mhelp"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="m5.6 5.6 3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></svg><span>Help</span></button>
+        <button type="button" class="moretile" id="mclass"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/><path d="M6.5 11v4.5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4V11M21.5 9v5"/></svg><span>Class mode</span></button>
+        <button type="button" class="moretile" id="mrec"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>Record</span></button>
+        <button type="button" class="moretile" id="mbroadcast"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M5.5 15.5h8M5.5 12.5h4"/><circle cx="17.5" cy="9" r="1.3" fill="currentColor" stroke="none"/></svg><span>Broadcast</span></button>
+        <button type="button" class="moretile" id="mcaps"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 10.5a2.2 2.2 0 1 0 0 3M17 10.5a2.2 2.2 0 1 0 0 3"/></svg><span>Captions</span></button>
+        <button type="button" class="moretile" id="mf2f"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M9 5c-.5 3-2.5 6-6 8"/><path d="m12 21 4.5-10L21 21M13.5 17.5h6"/></svg><span>Translator</span></button>
+      </div>
+      <h3 class="morehead">Fun</h3>
+      <div class="moregrid">
+        <button type="button" class="moretile" id="mgamemode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg><span>Game mode</span></button>
+        <button type="button" class="moretile" id="mgames"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.8" cy="13.6" r=".9" fill="currentColor"/></svg><span>Games</span></button>
+        <button type="button" class="moretile" id="mpoll"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-4"/></svg><span>Poll</span></button>
+        <button type="button" class="moretile" id="mdraw"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2.5-.4 3.6-1.6 4.2-3.6M14.5 5.5l4 4M7.5 16.5l9.6-9.6a2.8 2.8 0 0 0-4-4L3.5 12.5 3 17l4.5-.5Z"/></svg><span>Draw</span></button>
+        <button type="button" class="moretile" id="mdisap"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span>Disappearing</span></button>
+        <button type="button" class="moretile" id="mvoice"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><path d="M19.5 3.5l1 1M21 7h-1.5"/></svg><span>Voice</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="pollsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="poll-h">
+      <div class="sheethead"><h2 id="poll-h">New poll</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <label class="lbl" for="pollq">Question</label>
+      <input id="pollq" class="ctinput" type="text" maxlength="120" autocomplete="off" placeholder="Where should we eat?">
+      <label class="lbl">Options</label>
+      <div class="pollopts" id="pollopts"></div>
+      <button type="button" class="link" id="polladd">+ Add an option</button>
+      <div class="ctbtns"><button type="button" id="pollsend">Send poll</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="gamesheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="game-h">
+      <div class="sheethead"><h2 id="game-h">Play a game</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <button type="button" class="gamebig" id="gamebig"><b>Game mode</b><span>Checkers, chess, Four in a Row, Word Tiles and more on a big board</span></button>
+      <p class="lbl gamechat">Quick games in the chat</p>
+      <div class="moregrid gamegrid">
+        <button type="button" class="moretile" data-game="ttt"><span class="gem">✕◯</span><span>Tic-tac-toe</span></button>
+        <button type="button" class="moretile" data-game="c4"><span class="gem">🔴🟡</span><span>Connect Four</span></button>
+        <button type="button" class="moretile" data-game="wyr"><span class="gem">🤔</span><span>Would You Rather</span></button>
+        <button type="button" class="moretile" data-game="tod"><span class="gem">😈</span><span>Truth or Dare</span></button>
+        <button type="button" class="moretile" data-game="triv"><span class="gem">🧠</span><span>Trivia</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="disapsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="disap-h">
+      <div class="sheethead"><h2 id="disap-h">Disappearing messages</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Messages vanish from everyone's screen this long after they show up.</p>
+      <div class="disaplist" id="disaplist"></div>
+    </div>
+  </div>
+  <div class="voview" id="voview" hidden role="dialog" aria-modal="true" aria-label="View-once photo">
+    <img id="voimg" alt="" draggable="false">
+    <button type="button" class="gear" id="voclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <p class="vonote">This photo disappears when you close it.</p>
+  </div>
+  <div class="sheetwrap xsheet" id="docchoose" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="docchoose-h">
+      <div class="sheethead"><h2 id="docchoose-h">Show a document</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div class="moregrid">
+        <button type="button" class="moretile" id="docfile"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg><span>Open a file</span></button>
+        <button type="button" class="moretile" id="docscan"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="7.5" y="8.5" width="9" height="7" rx="1"/><circle cx="10.5" cy="12" r="1.3"/><path d="M13 11h2M13 13h2"/></svg><span>Scan with a phone</span></button>
+        <button type="button" class="moretile" id="docblank"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="1.5"/><path d="M8.5 15.5c1.5-2.5 2.5-2.5 3.5-1s2 1.5 3.5-1"/></svg><span>Blank page</span></button>
+        <button type="button" class="moretile" id="docboard"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M6 9.5h4M6 12.5h7M8 21l2-4M16 21l-2-4"/></svg><span>Chalkboard</span></button>
+      </div>
+      <p class="hint">A PDF or pictures, like homework or lab results. Scan an ID or a pay stub with a phone camera. Or a blank page to write and draw on together.</p>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="signsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sign-h">
+      <div class="sheethead"><h2 id="sign-h">Your signature</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Sign with your finger, a pen or the mouse. Then tap where it goes on the page. It's kept only for this call.</p>
+      <canvas class="sigpad" id="sigpad" aria-label="Signature pad"></canvas>
+      <div class="ctbtns"><button type="button" id="sigok" disabled>Use this signature</button><button type="button" class="quiet" id="sigclear">Clear</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="savesheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sv-h">
+      <div class="sheethead"><h2 id="sv-h">Save as PDF</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">The PDF includes everything filled in, marked and signed. It's made on this device.</p>
+      <label class="check"><input type="checkbox" id="sv-act" checked> <span>Add an activity record page: who opened, filled in, signed and saved it, and when</span></label>
+      <div class="ctbtns"><button type="button" id="sv-go">Save</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="recsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rec-h">
+      <div class="sheethead"><h2 id="rec-h">Allow recording?</h2></div>
+      <p class="hint" id="recq"></p>
+      <p class="hint">Recording only starts if everyone in the call says yes. You'll see a red badge while it runs, and you can stop it anytime.</p>
+      <div class="ctbtns"><button type="button" id="recyes">Allow</button><button type="button" class="quiet" id="recno">Don't allow</button></div>
+    </div>
+  </div>
+  <div class="classbar" id="classbar" hidden>
+    <span class="clwho"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/></svg><b id="clwho"></b></span>
+    <span class="clhint" id="clhint">Tap the corners icon on a student to show them big</span>
+    <button type="button" id="clhand"><span>Raise hand</span></button>
+    <button type="button" id="clboard">Chalkboard</button>
+    <button type="button" id="clmute">Mute everyone</button>
+    <button type="button" id="clend">End class mode</button>
+  </div>
+  <button type="button" class="clpill" id="clpill" hidden aria-label="Class mode controls" title="Class mode controls"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/><path d="M6.5 11v4.5c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2V11"/></svg><span class="clcount" id="clcount" hidden></span></button>
+  <div class="sheetwrap xsheet" id="helpsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-h">
+      <div class="sheethead"><h2 id="help-h">Help</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Can't find something? Ask someone in the call for help: they pick what you need, and the right button glows on your screen. If you allow it, they can press some buttons in Telegrf for you. They can never sign, save, send files or see anything outside Telegrf.</p>
+      <div class="helplist" id="helplist"></div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="guidesheet" hidden>
+    <div class="sheet tallsheet" role="dialog" aria-modal="true" aria-labelledby="guide-h">
+      <div class="sheethead"><h2 id="guide-h">User guide</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <input type="search" id="guideq" class="ctinput" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off">
+      <p class="hint" id="guidecount" aria-live="polite"></p>
+      <div class="row guideacts"><button type="button" class="quiet" id="guidetr" hidden></button><a class="btn quiet" id="guidepdf" href="guide.pdf" target="_blank" rel="noopener" download="Telegrf guide.pdf">Download as PDF</a></div>
+      <div class="guidebody" id="guidebody"></div>
+      <p class="hint guidefoot">Can't find what you need? <button type="button" class="linkbtn" id="guidereport">Report a problem or ask a question</button></p>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="fixsheet" hidden>
+    <div class="sheet tallsheet" role="dialog" aria-modal="true" aria-labelledby="fix-h">
+      <div class="sheethead"><h2 id="fix-h">Fix a problem</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">A quick check of your connection, camera, microphone and settings. The camera and microphone are only tested when you tap Test.</p>
+      <button type="button" id="fixrun">Run a check</button>
+      <ul class="fixlist" id="fixlist"></ul>
+      <div class="guidebody" id="fixcommon"></div>
+      <p class="hint guidefoot">Still not working? <button type="button" class="linkbtn" id="fixreport">Report a problem</button></p>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="tksheet" hidden>
+    <div class="sheet tallsheet" role="dialog" aria-modal="true" aria-labelledby="tk-h">
+      <div class="sheethead"><h2 id="tk-h">Report a problem or idea</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Tell us what happened. We read every request and reply here in Telegrf, under My requests.</p>
+      <label class="lbl" for="tkcat">What is it about?</label>
+      <select id="tkcat" class="ctinput"><option value="bug">Something isn't working</option><option value="help">I have a question</option><option value="idea">An idea or suggestion</option><option value="other">Something else</option></select>
+      <label class="lbl" for="tksubject">Short title (optional)</label>
+      <input id="tksubject" class="ctinput" type="text" maxlength="80" autocomplete="off" placeholder="Video freezes in group calls">
+      <label class="lbl" for="tktext">What happened?</label>
+      <textarea id="tktext" class="ctinput tkarea" rows="5" maxlength="5000" placeholder="What were you doing, what did you expect, and what happened instead?"></textarea>
+      <label class="lbl" for="tkemail">Email (optional)</label>
+      <input id="tkemail" class="ctinput" type="email" maxlength="120" autocomplete="email" placeholder="Only if you'd also like a reply by email">
+      <div class="tkshot"><button type="button" class="quiet" id="tkshotbtn">Add a screenshot</button><input type="file" id="tkshotfile" accept="image/*" hidden>
+        <div class="tkshotprev" id="tkshotprev" hidden><img id="tkshotimg" alt="Screenshot"><button type="button" class="quiet" id="tkshotdel">Remove</button></div></div>
+      <label class="switchrow" for="tkdiag"><span><strong>Include device details</strong><small>Version, device, settings and the quick check. Never your messages, contacts or files.</small></span><input type="checkbox" id="tkdiag" role="switch" checked></label>
+      <details class="tkdiagwrap" id="tkdiagwrap"><summary>See what's included</summary><pre id="tkdiagpre"></pre></details>
+      <button type="button" id="tksend">Send</button>
+      <p class="hint" id="tkstatus" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="mytksheet" hidden>
+    <div class="sheet tallsheet" role="dialog" aria-modal="true" aria-labelledby="mytk-h">
+      <div class="sheethead"><h2 id="mytk-h">My requests</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div id="tklistwrap"><div class="tklist" id="tklist"></div><button type="button" class="quiet" id="tknew">Report a new problem</button></div>
+      <div id="tkthread" hidden>
+        <button type="button" class="linkbtn" id="tkback">‹ All requests</button>
+        <h3 class="tkthtitle"><span id="tkthtitle"></span> <small id="tkthid"></small></h3>
+        <p class="hint" id="tkstate"></p>
+        <div class="tkmsgs" id="tkmsgs"></div>
+        <div id="tkreplywrap"><textarea id="tkreplytext" class="ctinput tkarea" rows="3" maxlength="5000" placeholder="Write a reply"></textarea>
+          <div class="row"><button type="button" id="tkreplysend">Send reply</button><button type="button" class="quiet" id="tkclose">It's solved</button></div>
+          <p class="hint" id="tkreplystatus" aria-live="polite"></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="pvsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pv-h">
+      <div class="sheethead"><h2 id="pv-h">Point on video</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Whose camera should be shown big? Both of you can point, draw and add labels on it.</p>
+      <div class="disaplist" id="pvlist"></div>
+    </div>
+  </div>
+  <div class="pvbox" id="pvbox" hidden role="region" aria-label="Point on video">
+    <div class="pvhead"><div class="pvtitle"><b id="pvtitle"></b><small id="pvsub"></small></div><button type="button" class="pvx" id="pvclose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="pvtip" id="pvtip" hidden><span id="pvtiptext"></span><button type="button" id="pvtipbtn"></button><button type="button" class="pvtipx" id="pvtipx" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="pvstage" id="pvstage"><video id="pvvid" playsinline autoplay muted></video><img id="pvimg" alt="" hidden><div class="pvwait" id="pvwait" hidden>Getting the still picture…</div><canvas id="pvcv"></canvas><input id="pvtext" type="text" maxlength="60" enterkeyhint="done" hidden aria-label="Label" placeholder="Type a label"></div>
+    <div class="pvbar">
+      <div class="pvgrp"><button type="button" class="pvb" id="pvtpoint" aria-label="Point" title="Point"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span>Point</span></button><button type="button" class="pvb" id="pvtpen" aria-label="Draw" title="Draw"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c3-1 4-4 6.5-6.5L17 7a2.1 2.1 0 0 0-3-3l-6.5 6.5C5 13 5 17 4 20Z"/></svg><span>Draw</span></button><button type="button" class="pvb" id="pvtarrow" aria-label="Arrow" title="Arrow"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M10 5h9v9"/></svg><span>Arrow</span></button><button type="button" class="pvb" id="pvttext" aria-label="Label" title="Label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></svg><span>Label</span></button></div>
+      <div class="pvgrp" id="pvcolors"></div>
+      <div class="pvgrp"><button type="button" class="pvb" id="pvundo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button><button type="button" class="pvb" id="pvclear" aria-label="Clear" title="Clear"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Clear</span></button></div>
+      <div class="pvgrp"><button type="button" class="pvb pvbig" id="pvfreeze" aria-label="Freeze" title="Freeze"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></svg><span>Freeze</span></button><button type="button" class="pvb" id="pvsave" aria-label="Save" title="Save"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10 12 14.5 16.5 10M4.5 16.5v3h15v-3"/></svg><span>Save</span></button><button type="button" class="pvb" id="pvflip" aria-label="Switch camera" title="Switch camera"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Switch camera</span></button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="helpoffer" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ho-h">
+      <div class="sheethead"><h2 id="ho-h">Help finding things?</h2></div>
+      <p class="hint" id="helpq"></p>
+      <div class="ctbtns"><button type="button" id="hoyes">Yes, help me</button><button type="button" class="quiet" id="hono">No thanks</button></div>
+    </div>
+  </div>
+  <div class="helpbar" id="helpbar" hidden role="status"><span id="hbtext"></span><button type="button" id="hbpress">Let them press buttons</button><button type="button" id="hbstop">Stop help</button></div>
+  <div class="helppanel" id="helppanel" hidden>
+    <div class="hphead"><b id="hptitle"></b><button type="button" class="hpfold" id="hpfold" aria-label="Show or hide">▾</button></div>
+    <div class="hpbody">
+      <p class="hppress" id="hppress"></p>
+      <div class="hptasks" id="hptasks"></div>
+      <p class="hpstat" id="hpstat" role="status"></p>
+      <button type="button" class="hpstop" id="hpstop">Stop helping</button>
+    </div>
+  </div>
+  <div class="hgring" id="hgring" hidden aria-hidden="true"></div>
+  <div class="hgtip" id="hgtip" hidden role="status"><small id="hgwho"></small><b id="hgtext"></b><button type="button" id="hgclose" aria-label="Close">×</button></div>
+  <div class="recbadge" id="recbadge" hidden role="status"><i aria-hidden="true"></i><span id="rectext">Recording</span><button type="button" id="recstop">Stop</button></div>
+  <div class="sheetwrap" id="scansheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="scan-h">
+      <div class="sheethead"><h2 id="scan-h">Scan with your phone</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Point your phone's camera at this code. Your phone opens a scanner and sends the pictures straight to this computer. They show up in the call.</p>
+      <div class="scanqr" id="scanqr"></div>
+      <p class="scanstat" id="scanstat" role="status"></p>
+    </div>
+  </div>
+  <div class="scanner" id="scanner" hidden>
+    <div class="sc-top"><b id="sc-head">Telegrf scanner</b><button type="button" class="gear" id="sc-close" aria-label="Close" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <input type="file" id="sc-file" accept="image/*" capture="environment" hidden>
+    <section id="sc-shoot" class="sc-step">
+      <p class="sc-to" id="sc-to"></p>
+      <div class="sc-art" aria-hidden="true"><svg viewBox="0 0 120 80" width="160"><rect x="10" y="12" width="100" height="58" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="38" cy="40" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M58 34h36M58 46h26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <p>Put the ID or page on a dark, flat surface with good light. Then take a picture.</p>
+      <button type="button" class="sc-big" id="sc-take">Take a picture</button>
+    </section>
+    <section id="sc-adjust" class="sc-step" hidden>
+      <p>Drag the four dots onto the corners of the ID or page.</p>
+      <div class="sc-stage" id="sc-stage"><img id="sc-img" alt="The picture you took"><svg class="sc-svg"><polygon id="sc-quad" /></svg><i class="sc-h"></i><i class="sc-h"></i><i class="sc-h"></i><i class="sc-h"></i></div>
+      <div class="sc-btns"><button type="button" class="quiet" id="sc-retake">Retake</button><button type="button" id="sc-use">Use this</button></div>
+    </section>
+    <section id="sc-pages" class="sc-step" hidden>
+      <p><b id="sc-count"></b> · <span>Add the back of the ID or more pages, or send them now.</span></p>
+      <div class="sc-thumbs" id="sc-thumbs"></div>
+      <div class="sc-btns"><button type="button" class="quiet" id="sc-more">Add another page</button><button type="button" id="sc-send">Send to computer</button></div>
+    </section>
+    <section id="sc-wait" class="sc-step" hidden><p class="sc-wait" id="sc-waittext" role="status"></p></section>
+    <section id="sc-sent" class="sc-step" hidden>
+      <p class="sc-done">Sent. It's showing in the call on your computer.</p>
+      <button type="button" class="sc-big" id="sc-again">Scan something else</button>
+      <p class="sc-small">Nothing was uploaded: the pictures went straight from this phone to the computer. You can close this page when you're done.</p>
+    </section>
+    <p class="sc-msg" id="sc-msg" role="status"></p>
+  </div>
+  <div class="sheetwrap xsheet" id="voicesheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="voice-h">
+      <div class="sheethead"><h2 id="voice-h">Voice</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Changes how you sound on calls, the walkie-talkie and voice notes. Your voice is changed on this phone before it's sent.</p>
+      <div class="disaplist" id="voicelist"></div>
+    </div>
+  </div>
+  <div class="capbox" id="capbox" hidden aria-live="polite"><div class="caplines" id="caplines"></div><p class="capwait" id="capwait">Captions start when someone talks on a video call or the walkie-talkie.</p><button type="button" class="capsave" id="capsave" hidden>Save transcript</button><button type="button" class="gear" id="capclose" aria-label="Turn off captions"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <canvas class="inklayer" id="inklayer" hidden aria-hidden="true"></canvas>
+  <div class="inkbar" id="inkbar" hidden><span class="inkhint">Draw anywhere</span><div class="inkcolors" id="inkcolors"></div><button type="button" id="inkdone">Done</button></div>
+  <div class="docbox" id="docbox" hidden role="region" aria-label="Shared documents">
+    <div class="dochead">
+      <div class="doctabs" id="doctabs"></div>
+      <div class="xbtns"><button type="button" class="xbtn" id="docmin" aria-label="Minimize" title="Minimize: the documents stay open, tap the bar to come back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span>Minimize</span></button><button type="button" class="xbtn xclose2" id="docx" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Close</span></button></div>
+      <div class="doctools">
+        <button type="button" class="dtool" id="docpoint" aria-label="Point" title="Point"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5 19 10l-6 1.8L10.2 18Z"/><path d="m13 11.8 5 5"/></svg><span>Point</span></button>
+        <button type="button" class="dtool" id="docmark" aria-label="Highlight" title="Highlight"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15-3.5 3.5H3l4-4M14.5 4.5l5 5-8 8-5-5Z"/><path d="M3 21h18" stroke-opacity=".5"/></svg><span>Highlight</span></button>
+        <button type="button" class="dtool" id="docpen" aria-label="Draw" title="Draw"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2.5-.4 3.6-1.6 4.2-3.6M14.5 5.5l4 4M7.5 16.5l9.6-9.6a2.8 2.8 0 0 0-4-4L3.5 12.5 3 17l4.5-.5Z"/></svg><span>Draw</span></button>
+        <button type="button" class="dtool" id="doctext" aria-label="Type" title="Type"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/></svg><span>Type</span></button>
+        <button type="button" class="dtool" id="docmove" aria-label="Move" title="Move"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span>Move</span></button>
+        <button type="button" class="dtool" id="docerase" aria-label="Erase" title="Erase"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 20.5-5-5a1.5 1.5 0 0 1 0-2.1L13.4 3.5a1.5 1.5 0 0 1 2.1 0l5 5a1.5 1.5 0 0 1 0 2.1L11 20.5M8.5 20.5H20M7 12l5.5 5.5"/></svg><span>Erase</span></button>
+        <button type="button" class="dtool" id="docsign" aria-label="Sign" title="Sign"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c2-3 3.5-6 5-6s-1 6 1 6 3-4 4.5-4-0.5 3 1 3 2-1.5 3-2"/><path d="M3 21h18"/></svg><span>Sign</span></button>
+        <button type="button" class="dtool" id="docundo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Undo</span></button>
+        <button type="button" class="dtool" id="docredo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Redo</span></button>
+        <button type="button" class="dtool" id="docclear" aria-label="Clear marks on this page" title="Clear marks on this page"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        <span class="dsep"></span>
+        <button type="button" class="dtool" id="docsplit" aria-label="Side by side" title="Side by side" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M12 4.5v15"/></svg><span>Side by side</span></button>
+        <button type="button" class="dtool" id="docadd" aria-label="Show another document" title="Show another document"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        
+      </div>
+    </div>
+    <div class="docopts" id="docopts" hidden><span class="docoptl" id="docoptl"></span><span class="doccolors" id="doccolors"></span><span class="dsep"></span><span class="docsizes" id="docsizes"></span><span class="docsyms" id="docsyms" hidden></span></div>
+    <div class="docviews" id="docviews"></div>
+    <p class="docnote">Shown only during this call. Nothing is kept unless someone saves it.</p>
+    <video class="docface" id="docface" playsinline autoplay muted hidden></video>
+  </div>
+  <div class="gamebox" id="gamebox" hidden role="region" aria-label="Game mode">
+    <div class="gmhead"><span class="gmlogo" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="15.5" cy="12" r="1" fill="currentColor"/><circle cx="17.5" cy="14.5" r="1" fill="currentColor"/></svg></span><b id="gmtitle">Game mode</b>
+      <button type="button" class="gmhb xbtn" id="gmmin" aria-label="Minimize" title="Minimize: the game stays open, tap the bar to come back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><span>Minimize</span></button>
+      <button type="button" class="gmhb xbtn xclose2" id="gmclose" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Close</span></button></div>
+    <div class="gmroot" id="gmroot"></div>
+    <video class="docface gameface" id="gameface" playsinline autoplay muted hidden></video>
+  </div>
+  <div class="docpill gamepill" id="gamepill" hidden><button type="button" class="pillopen" id="gamepillgo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="5"/><path d="M8 11v4M6 13h4"/></svg><span id="gamepilln">Game</span></button><button type="button" class="pillx" id="gamepillx" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="docpill" id="docpill" hidden><button type="button" class="pillopen" id="docpillgo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v13a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4A1.5 1.5 0 0 1 6 2.5Z"/><path d="M14 2.5V7h4.5"/></svg><span id="docpilln">Document</span></button><button type="button" class="pillx" id="docpillx" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="watchbox" id="watchbox" hidden>
+    <video id="watchvid" playsinline></video>
+    <div class="watchmeta"><div><b id="watchname"></b><small id="watchwho"></small></div><button type="button" class="gear" id="watchclose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <div class="sheetwrap xsheet" id="waitsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wait-h">
+      <div class="sheethead"><h2 id="wait-h">Waiting room</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">When this call ends, the next person is offered to you automatically. Or let someone in now to add them to this call.</p>
+      <div class="waitlist" id="waitlist"></div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet" id="postersheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="poster-h">
+      <div class="sheethead"><h2 id="poster-h">Your QR poster</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="hint">Print it or post it. People scan it with their camera to call you on Telegrf.</p>
+      <img id="posterimg" class="posterimg" alt="Your QR poster">
+      <div class="ctbtns"><button type="button" id="postershare">Save or share</button><a id="posterdl" class="ghost" href="#" download hidden>Download</a></div>
+    </div>
+  </div>
+  <div class="sheetwrap xsheet f2fsheet" id="f2flangsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="f2fl-h">
+      <div class="sheethead"><h2 id="f2fl-h">Languages</h2><button type="button" class="gear xclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div id="f2flangs" class="f2flangs"></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="paysheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pay-h">
+      <div class="sheethead"><h2 id="pay-h">Request money</h2><button type="button" class="gear" id="payclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div id="paysetup"><p class="hint">Add your Cash App, Venmo or PayPal name first. They're only shared when you send a request.</p><div class="ctbtns"><button type="button" id="paysettings">Add in Settings</button></div></div>
+      <div id="payform">
+        <label class="lbl" for="payamt">Amount (USD)</label>
+        <input id="payamt" class="ctinput payamt" type="text" inputmode="decimal" autocomplete="off" placeholder="$0.00" maxlength="9">
+        <label class="lbl" for="paynote">What's it for? (optional)</label>
+        <input id="paynote" class="ctinput" type="text" maxlength="60" autocomplete="off" placeholder="Pizza">
+        <p class="hint" id="payvia"></p>
+        <div class="ctbtns"><button type="button" id="paysend">Send request</button></div>
+        <p class="hint">Telegrf doesn't handle money. Their Cash App, Venmo or PayPal opens with the amount filled in.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="roomsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="room-h">
+      <div class="sheethead"><h2 id="room-h">New room</h2><button type="button" class="gear" id="roomclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <label class="lbl" for="roomname">Room name</label>
+      <input id="roomname" class="ctinput" type="text" maxlength="30" autocomplete="off" placeholder="The Crew">
+      <p class="hint">You'll get a link to send your friends. Only people with the link can come in.</p>
+      <div class="ctbtns"><button type="button" id="roommake">Create and open</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="callsheet" hidden>
+    <div class="sheet asksheet" role="dialog" aria-modal="true" aria-labelledby="call-h">
+      <div class="askwho"><span class="askav" id="callav" aria-hidden="true"></span><div><h2 id="call-h"></h2><p id="callstatus" aria-live="polite"></p></div></div>
+      <button type="button" class="hangup" id="callcancel">Cancel</button>
+    </div>
+  </div>
+  <div class="sheetwrap" id="ringsheet" hidden>
+    <div class="sheet asksheet" role="dialog" aria-modal="true" aria-labelledby="ring-h">
+      <div class="askwho"><span class="askav" id="ringav" aria-hidden="true"></span><div><h2 id="ring-h"></h2><p id="ringnum"></p></div></div>
+      <div class="askbtns"><button type="button" id="ringyes">Answer</button><button type="button" id="ringno" class="ghost">Decline</button></div>
+    </div>
+  </div>
+  <div class="sheetwrap" id="reportsheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rp-h">
+      <div class="sheethead"><h2 id="rp-h"></h2><button type="button" class="gear" id="rpclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <p class="rpintro">Your report goes to the Telegrf team. Your conversation is not sent unless you choose to include messages below.</p>
+      <fieldset class="rpreasons">
+        <legend>What's wrong?</legend>
+        <label><input type="radio" name="rpreason" value="spam" checked> Spam</label>
+        <label><input type="radio" name="rpreason" value="harassment"> Harassment or threats</label>
+        <label><input type="radio" name="rpreason" value="scam"> Scam or fraud</label>
+        <label><input type="radio" name="rpreason" value="inappropriate"> Inappropriate content</label>
+        <label><input type="radio" name="rpreason" value="other"> Something else</label>
+      </fieldset>
+      <label class="lbl" for="rpnote">Anything else we should know? (optional)</label>
+      <textarea id="rpnote" rows="3" maxlength="2000"></textarea>
+      <label class="rpcheck"><input type="checkbox" id="rpmsgs"> Include their last messages from this chat</label>
+      <label class="rpcheck"><input type="checkbox" id="rpblock" checked> Also block this device</label>
+      <button type="button" id="rpsend">Send report</button>
+    </div>
+  </div>
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <img id="viewer-img" alt="Photo">
+    <div class="viewer-bar">
+      <button type="button" id="viewer-save" class="vbtn">Save</button>
+      <button type="button" id="viewer-share" class="vbtn" hidden>Share</button>
+      <button type="button" id="viewer-close" class="vbtn primary">Close</button>
+    </div>
+  </div>
+  <div class="fxbar" id="fxbar" hidden>
+    <div class="fxhead"><span id="fxnote" role="status"></span><button type="button" class="fxclose" id="fxclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+    <div class="fxchips" id="fxchips" role="listbox" aria-label="Effects"></div>
+  </div>
+  <div class="camsheet" id="camsheet" hidden role="dialog" aria-modal="true" aria-label="Camera">
+    <video id="camview" class="mirror" playsinline autoplay muted></video>
+    <img id="camshot" alt="" hidden>
+    <video id="camclip" playsinline loop hidden></video>
+    <div class="camtop">
+      <button type="button" class="camround" id="camclose" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <span class="camrec" id="camrec" hidden>0:00</span>
+      <button type="button" class="camround" id="camflip" aria-label="Switch camera"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="cambottom" id="camlive">
+      <div class="fxchips" id="camfx" role="listbox" aria-label="Effects"></div>
+      <p class="camhint" id="camhint">Tap for photo, hold for video</p>
+      <button type="button" class="shutter" id="shutter" aria-label="Take a photo, or hold to record a video"><span></span></button>
+    </div>
+    <div class="cambottom camafter" id="camafter" hidden>
+      <button type="button" class="ghost" id="camretake">Retake</button>
+      <button type="button" id="camsend">Send</button>
+    </div>
+  </div>
+<!-- Computers and tablets only: the brand on the left, what Telegrf does on the right. Hidden on phones. -->
+<aside class="desk deskl" id="deskl">
+  <div class="dkin">
+    <div class="dkbrand"><img src="icons/icon-192.png" alt="" width="64" height="64"><span>Telegrf</span></div>
+    <h2 class="dkh">A new way to communicate.</h2>
+    <p class="dksub">Talk, text, call and share, straight from one device to another.</p>
+    <ul class="dklist dktrust"><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/><path d="m4 4 16 16"/></svg></span><span><b>No accounts. No sign-up.</b><span>Open it and start talking. Nothing to fill in.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="m4 4 16 16"/></svg></span><span><b>Nothing stored.</b><span>Your messages and calls are never kept on a server.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M6 11l2-6h8l2 6"/><circle cx="7.5" cy="16" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M10 16h4"/></svg></span><span><b>Completely anonymous.</b><span>No email, no phone number, no profile to build.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.4"/></svg></span><span><b>Encrypted.</b><span>Calls, chats and files are encrypted from device to device.</span></span></li></ul>
+    <div class="dkphoto" role="img" aria-label="Friends on their phones"></div>
+    <footer class="dkfoot"><span>© 2026 Pantha Labs LLC</span><a href="/terms" target="_blank" rel="noopener">Terms of Service</a><a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a><a href="mailto:brianray@panthalabs.com">Contact</a></footer>
+  </div>
+</aside>
+<aside class="desk deskr" id="deskr">
+  <div class="dkin">
+    <h3 class="dkh3">Everything in one place</h3>
+    <ul class="dklist dkfeat"><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg></span><span><b>Video calls</b><span>Face to face, one on one or as a group.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-3"/></svg></span><span><b>Chat rooms</b><span>Rooms that stay put, so your people can drop back in anytime.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg></span><span><b>Showtime</b><span>Go live with your camera. Anyone with your code can watch and chat.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><span><b>Live reactions</b><span>Fireworks, a mic drop, a pie in the face. Full screen, on both sides.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M9 5c-.5 3-2.5 6-6 8"/><path d="m12 21 4.5-10L21 21M13.5 17.5h6"/></svg></span><span><b>Live translation</b><span>Messages show up in your language as they arrive, translated on your own device.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="10" height="15" rx="2.5"/><path d="M9 6V3M10 10h4M10 13h4M10 16h4"/></svg></span><span><b>Walkie-talkie</b><span>Hold to talk, let go to listen.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg></span><span><b>File transfers</b><span>Photos, videos and documents, sent straight to their device.</span></span></li><li><span class="dki"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span><b>Payment links</b><span>Request money with Cash App, Venmo or PayPal, right in the chat.</span></span></li></ul>
+    <div class="dkqr"><div id="deskqr" aria-hidden="true"></div><div class="dkqrr"><b>Take it with you</b><div class="dkget"><button type="button" class="dkstore" data-os="android"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><path d="M10.5 18.5h3"/></svg><span><small>Get it for</small>Android</span></button><button type="button" class="dkstore" data-os="iphone"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><path d="M10 4.6h4"/></svg><span><small>Get it for</small>iPhone</span></button></div><span class="dkhint" id="dkhint">Scan with your phone's camera to open Telegrf on your phone.</span></div></div>
+  </div>
+</aside>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="i18n.js"></script>
+<script src="fx.js"></script>
+<script src="live.js"></script>
+<script src="games.js"></script>
+<script src="offline.js"></script>
+<script src="broadcast.js"></script>
+<script src="player.js"></script>
+<script src="lock.js"></script>
+</body>
+</html>
