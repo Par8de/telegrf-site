@@ -52,5 +52,6 @@ for (const [p, type] of BIN) lines.push(JSON.stringify(p) + ': ' + JSON.stringif
 lines.push('};');
 let src = lines.join('\n') + '\n' + server;
 if (local >= 0) src = src.replace('const LIMITS = { dialPerIp: 30, dialPerDevice: 20,', 'const LIMITS = { dialPerIp: 100000, dialPerDevice: 100000,');
+fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, src);
 console.log('wrote', out, Math.round(src.length / 1024), 'KB', local >= 0 ? '(LOCAL TEST COPY: never upload this one)' : '');
