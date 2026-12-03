@@ -58,5 +58,10 @@
     "file": "google292aa93b0c90b5b9.html",
     "t": "text/html; charset=utf-8",
     "c": "no-cache"
+  },
+  "/knumee/privacy": {
+    "file": "knumee-privacy.html",
+    "t": "text/html; charset=utf-8",
+    "c": "no-cache"
   }
 }
