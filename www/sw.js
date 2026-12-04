@@ -1,6 +1,6 @@
 // Telegrf service worker: lets the website install like an app and open without a connection to the site.
 // Always tries the network first so updates show up right away.
-const CACHE = 'cher-v123';
+const CACHE = 'cher-v124';
 const SHELL = ['./', 'index.html', 'app.css', 'i18n.js', 'fx.js', 'live.js', 'games.js', 'offline.js', 'broadcast.js', 'player.js', 'lock.js', 'app.js', 'config.js', 'icons/icon.svg', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

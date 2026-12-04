@@ -17,6 +17,12 @@ Rebuilt on November 27, 2026 from the version 117 website file (telegrf-site-v11
 - Not recovered yet: the Android and iPhone projects and the Android signing key. They can be rebuilt from Telegrf-11.7.apk with a new signing key, which is fine because the app isn't in the stores yet.
 - The full change history before v118 was in the old README. `README-early.md` is an early copy.
 
+## v124: what to expect when calling abroad
+- Terms of Service, section 5: new item "Calls in other countries and on restricted networks" (the relay gets
+  through ordinary network blocks, not deliberate ones; local laws and licensing are the user's to follow; no
+  promise it works everywhere). Effective date now December 4, 2026.
+- Guide: new help item "Calls won't connect in another country".
+
 ## v123: voice calls
 - A Voice call button beside Video (in the round buttons on phones, under the Video button on larger screens)
   starts the same call with only the microphone. A blank picture stands in for the camera, so anyone can turn

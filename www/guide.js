@@ -1,7 +1,7 @@
 // The Telegrf guide: one source for the in-app guide (Settings → Help and support) and the PDF (tools/make-guide-pdf.mjs).
 // Sections marked owner: true are only in the owner's PDF. Keep it in plain words; update it when a feature changes.
 window.TELEGRF_GUIDE = {
-  version: 123,
+  version: 124,
   updated: 'November 2026',
   sections: [
     {
@@ -184,6 +184,7 @@ window.TELEGRF_GUIDE = {
         { h: 'Messages aren\'t translated', p: 'Check Settings → Translate messages is on and Your language is right. The first translation downloads a language pack, which needs an internet connection and some free space.' },
         { h: 'A file or PDF won\'t save', p: 'Check the device has free space. For shared documents, the person who opened it may have set Only you can save; tap Ask to save.' },
         { h: 'I lost my number or contacts', p: 'Open Your number → Restore a saved number and use your Face ID / fingerprint passkey or your backup code. Without either, the old number can\'t be recovered; tap Get a new number.' },
+        { h: 'Calls won\'t connect in another country', p: 'Calls go over the internet. On most Wi-Fi they connect straight to the other person, and on hotel, office, school or airport Wi-Fi Telegrf sends them through its relay automatically. Some countries and internet providers block internet calling on purpose; there calls may not connect, may drop, or the app may not open at all, and the relay can\'t get around that. Follow the local rules where you are.' },
         { h: 'Video is frozen or blurry', p: 'Video adapts to the connection. Tap the green status at the top of the call to see Connection details: the size and speed of the video you send and receive, and whether it is being held back by the connection or by the phone. If it says the phone\'s processor, turn off face effects and backgrounds, close other apps and let the phone cool down. If it says the connection, move closer to the Wi-Fi router or switch to mobile data.' },
         { h: 'The offline walkie-talkie finds nobody', p: 'Everyone must use exactly the same channel name (capital letters don\'t matter) and keep Telegrf open on the walkie-talkie screen. Turn Bluetooth, Wi-Fi and Location on, allow Nearby devices for Telegrf in the phone\'s settings, and move within about 15 m (50 ft) of each other to start, ideally with a clear line between you. Battery saver can stop it; turn it off while using the walkie-talkie.' },
         { h: 'Broadcast graphics or captions don\'t show', p: 'Check the item is ticked in Broadcast controls (Name bars, LIVE badge, Clock, Closed captions; the ticker needs Show the ticker and at least one headline). Captions need a one-time download of about 75 MB and work best in a quiet room. If the recording won\'t save, check the device has free space.' },
@@ -211,7 +212,7 @@ window.TELEGRF_GUIDE = {
         { h: 'Admin page', p: 'telegrf.com/admin, signed in with the ADMIN_PASSWORD secret. Switch features on and off for everyone without an update, set a maintenance message, choose how VPN connections are treated, read reports, ban devices or networks, and answer support requests.' },
         { h: 'Support requests', p: 'New requests appear in the admin page under Support requests with the person\'s description, optional email, device details and screenshot. Your reply shows up in their app under My requests. Requests are deleted after 180 days.' },
         { h: 'What\'s stored', p: 'The website keeps switches, bans, reports, support requests, the pass-signing key, and for each number its public key, ring settings and blocked fingerprints. Never messages, photos, files, names or contact lists.' },
-        { h: 'Versions', p: 'Website and apps: Version 123 (Android 11.7). Everyone needs a recent version for the newest features; older versions keep working with the features they have.' },
+        { h: 'Versions', p: 'Website and apps: Version 124 (Android 11.7). Everyone needs a recent version for the newest features; older versions keep working with the features they have.' },
         { h: 'Later ideas (need a server)', p: 'Premium video relay for big groups, fax sending, DocuSign signatures, and dispatch.' }
       ]
     }
