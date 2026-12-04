@@ -17,6 +17,12 @@ Rebuilt on November 27, 2026 from the version 117 website file (telegrf-site-v11
 - Not recovered yet: the Android and iPhone projects and the Android signing key. They can be rebuilt from Telegrf-11.7.apk with a new signing key, which is fine because the app isn't in the stores yet.
 - The full change history before v118 was in the old README. `README-early.md` is an early copy.
 
+## v123: voice calls
+- A Voice call button beside Video (in the round buttons on phones, under the Video button on larger screens)
+  starts the same call with only the microphone. A blank picture stands in for the camera, so anyone can turn
+  theirs on later without the call restarting. The call is marked `voice: 1` so the other side is asked
+  "Join" (voice only, the main button) or "Join with video". Older pages just see an ordinary video invite.
+
 ## v122: typing in the same line together
 - A typed line goes on the board with its first letter and stays there while it's typed or changed; nobody's
   typing hides it any more. Each change is a small edit (insert / delete) sent as `tco` to the person showing the

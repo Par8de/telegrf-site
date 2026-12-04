@@ -2290,3 +2290,10 @@ html.lt .vqx{background:rgba(30,41,59,.08)}
   .livejump{width:min(780px,calc(100% - 32px))}
 }
 .livepick:focus-visible,.livejump button:focus-visible{outline:2px solid #FFC75A;outline-offset:2px}
+/* v123: Voice call button, just under the Video button */
+.stage #voicestart{top:58px}
+body.live .stage #voicestart{top:calc(192px + env(safe-area-inset-top,0px))}
+body.live .livecol #voicestart{position:static;top:auto;right:auto;order:2}
+body.live .livecol #voicestart span{display:none}
+body.live .livecol #voicestart svg{margin:0}
+body.live:not(.cardsmall) .livecol:has(#voicestart:not([hidden])){grid-template-columns:repeat(4,1fr)}

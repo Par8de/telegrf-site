@@ -1642,7 +1642,12 @@ window.CHER_STRINGS = {
 "Redo": "إعادة",
 "Nothing to redo.": "لا يوجد ما يمكن إعادته.",
 "Everyone voted. Next question in a moment…": "صوّت الجميع. السؤال التالي بعد لحظة…",
-"The call ended while this device was asleep or away.": "انتهت المكالمة بينما كان هذا الجهاز في وضع السكون أو غير نشط."
+"The call ended while this device was asleep or away.": "انتهت المكالمة بينما كان هذا الجهاز في وضع السكون أو غير نشط.",
+"Voice call": "مكالمة",
+"Start voice call": "بدء مكالمة صوتية",
+"You started a voice call.": "بدأت مكالمة صوتية.",
+"{0} started a voice call.": "بدأ {0} مكالمة صوتية.",
+"Join with video": "الانضمام بالفيديو"
 },
 "de": {
 "Android TV": "Android-TV",
@@ -3286,7 +3291,12 @@ window.CHER_STRINGS = {
 "Redo": "Wiederholen",
 "Nothing to redo.": "Nichts zu wiederholen.",
 "Everyone voted. Next question in a moment…": "Alle haben abgestimmt. Gleich kommt die nächste Frage…",
-"The call ended while this device was asleep or away.": "Der Anruf wurde beendet, während dieses Gerät im Ruhezustand oder abwesend war."
+"The call ended while this device was asleep or away.": "Der Anruf wurde beendet, während dieses Gerät im Ruhezustand oder abwesend war.",
+"Voice call": "Anruf",
+"Start voice call": "Sprachanruf starten",
+"You started a voice call.": "Du hast einen Sprachanruf gestartet.",
+"{0} started a voice call.": "{0} hat einen Sprachanruf gestartet.",
+"Join with video": "Mit Video beitreten"
 },
 "es": {
 "Android TV": "Android TV",
@@ -4930,7 +4940,12 @@ window.CHER_STRINGS = {
 "Redo": "Rehacer",
 "Nothing to redo.": "Nada que rehacer.",
 "Everyone voted. Next question in a moment…": "Todos votaron. La siguiente pregunta en un momento…",
-"The call ended while this device was asleep or away.": "La llamada terminó mientras este dispositivo estaba en reposo o inactivo."
+"The call ended while this device was asleep or away.": "La llamada terminó mientras este dispositivo estaba en reposo o inactivo.",
+"Voice call": "Llamada",
+"Start voice call": "Iniciar llamada de voz",
+"You started a voice call.": "Iniciaste una llamada de voz.",
+"{0} started a voice call.": "{0} inició una llamada de voz.",
+"Join with video": "Unirse con video"
 },
 "fr": {
 "Android TV": "Android TV",
@@ -6574,7 +6589,12 @@ window.CHER_STRINGS = {
 "Redo": "Rétablir",
 "Nothing to redo.": "Rien à rétablir.",
 "Everyone voted. Next question in a moment…": "Tout le monde a voté. Question suivante dans un instant…",
-"The call ended while this device was asleep or away.": "L'appel s'est terminé pendant que cet appareil était en veille ou inactif."
+"The call ended while this device was asleep or away.": "L'appel s'est terminé pendant que cet appareil était en veille ou inactif.",
+"Voice call": "Appel",
+"Start voice call": "Lancer un appel vocal",
+"You started a voice call.": "Vous avez lancé un appel vocal.",
+"{0} started a voice call.": "{0} a lancé un appel vocal.",
+"Join with video": "Rejoindre avec la vidéo"
 },
 "hi": {
 "Android TV": "Android TV",
@@ -8218,7 +8238,12 @@ window.CHER_STRINGS = {
 "Redo": "फिर से करें",
 "Nothing to redo.": "फिर से करने के लिए कुछ नहीं।",
 "Everyone voted. Next question in a moment…": "सबने वोट दे दिया। अगला सवाल बस आने वाला है…",
-"The call ended while this device was asleep or away.": "यह डिवाइस स्लीप में या दूर था, तभी कॉल खत्म हो गई।"
+"The call ended while this device was asleep or away.": "यह डिवाइस स्लीप में या दूर था, तभी कॉल खत्म हो गई।",
+"Voice call": "वॉइस कॉल",
+"Start voice call": "वॉइस कॉल शुरू करें",
+"You started a voice call.": "आपने वॉइस कॉल शुरू की।",
+"{0} started a voice call.": "{0} ने वॉइस कॉल शुरू की।",
+"Join with video": "वीडियो के साथ जुड़ें"
 },
 "id": {
 "Android TV": "Android TV",
@@ -9862,7 +9887,12 @@ window.CHER_STRINGS = {
 "Redo": "Ulangi",
 "Nothing to redo.": "Tidak ada yang bisa diulangi.",
 "Everyone voted. Next question in a moment…": "Semua sudah memilih. Pertanyaan berikutnya sebentar lagi…",
-"The call ended while this device was asleep or away.": "Panggilan berakhir saat perangkat ini sedang tidur atau tidak aktif."
+"The call ended while this device was asleep or away.": "Panggilan berakhir saat perangkat ini sedang tidur atau tidak aktif.",
+"Voice call": "Panggilan",
+"Start voice call": "Mulai panggilan suara",
+"You started a voice call.": "Anda memulai panggilan suara.",
+"{0} started a voice call.": "{0} memulai panggilan suara.",
+"Join with video": "Gabung dengan video"
 },
 "it": {
 "Android TV": "Android TV",
@@ -11506,7 +11536,12 @@ window.CHER_STRINGS = {
 "Redo": "Ripeti",
 "Nothing to redo.": "Niente da ripetere.",
 "Everyone voted. Next question in a moment…": "Hanno votato tutti. Tra poco la prossima domanda…",
-"The call ended while this device was asleep or away.": "La chiamata è terminata mentre questo dispositivo era in standby o inattivo."
+"The call ended while this device was asleep or away.": "La chiamata è terminata mentre questo dispositivo era in standby o inattivo.",
+"Voice call": "Chiamata",
+"Start voice call": "Avvia chiamata vocale",
+"You started a voice call.": "Hai avviato una chiamata vocale.",
+"{0} started a voice call.": "{0} ha avviato una chiamata vocale.",
+"Join with video": "Partecipa con video"
 },
 "ja": {
 "Android TV": "Android TV",
@@ -13150,7 +13185,12 @@ window.CHER_STRINGS = {
 "Redo": "やり直し",
 "Nothing to redo.": "やり直す操作はありません。",
 "Everyone voted. Next question in a moment…": "全員が投票しました。まもなく次の質問です…",
-"The call ended while this device was asleep or away.": "このデバイスがスリープ中か離席中に通話が終了しました。"
+"The call ended while this device was asleep or away.": "このデバイスがスリープ中か離席中に通話が終了しました。",
+"Voice call": "音声通話",
+"Start voice call": "音声通話を開始",
+"You started a voice call.": "音声通話を開始しました。",
+"{0} started a voice call.": "{0}さんが音声通話を開始しました。",
+"Join with video": "ビデオで参加"
 },
 "ko": {
 "Android TV": "Android TV",
@@ -14794,7 +14834,12 @@ window.CHER_STRINGS = {
 "Redo": "다시 실행",
 "Nothing to redo.": "다시 실행할 작업이 없어요.",
 "Everyone voted. Next question in a moment…": "모두 투표했어요. 곧 다음 질문이 나와요…",
-"The call ended while this device was asleep or away.": "이 기기가 절전 모드이거나 자리를 비운 사이 통화가 종료되었어요."
+"The call ended while this device was asleep or away.": "이 기기가 절전 모드이거나 자리를 비운 사이 통화가 종료되었어요.",
+"Voice call": "음성 통화",
+"Start voice call": "음성 통화 시작",
+"You started a voice call.": "음성 통화를 시작했어요.",
+"{0} started a voice call.": "{0}님이 음성 통화를 시작했어요.",
+"Join with video": "영상으로 참여"
 },
 "nl": {
 "Android TV": "Android TV",
@@ -16438,7 +16483,12 @@ window.CHER_STRINGS = {
 "Redo": "Opnieuw",
 "Nothing to redo.": "Niets om opnieuw te doen.",
 "Everyone voted. Next question in a moment…": "Iedereen heeft gestemd. Zo meteen de volgende vraag…",
-"The call ended while this device was asleep or away.": "Het gesprek is beëindigd terwijl dit apparaat in slaapstand of afwezig was."
+"The call ended while this device was asleep or away.": "Het gesprek is beëindigd terwijl dit apparaat in slaapstand of afwezig was.",
+"Voice call": "Bellen",
+"Start voice call": "Spraakoproep starten",
+"You started a voice call.": "Je hebt een spraakoproep gestart.",
+"{0} started a voice call.": "{0} heeft een spraakoproep gestart.",
+"Join with video": "Meedoen met video"
 },
 "pl": {
 "Android TV": "Android TV",
@@ -18082,7 +18132,12 @@ window.CHER_STRINGS = {
 "Redo": "Ponów",
 "Nothing to redo.": "Nie ma czego ponowić.",
 "Everyone voted. Next question in a moment…": "Wszyscy zagłosowali. Za chwilę następne pytanie…",
-"The call ended while this device was asleep or away.": "Połączenie zakończyło się, gdy to urządzenie było uśpione lub nieaktywne."
+"The call ended while this device was asleep or away.": "Połączenie zakończyło się, gdy to urządzenie było uśpione lub nieaktywne.",
+"Voice call": "Rozmowa",
+"Start voice call": "Rozpocznij rozmowę głosową",
+"You started a voice call.": "Rozpocząłeś rozmowę głosową.",
+"{0} started a voice call.": "{0} rozpoczyna rozmowę głosową.",
+"Join with video": "Dołącz z wideo"
 },
 "pt": {
 "Android TV": "Android TV",
@@ -19726,7 +19781,12 @@ window.CHER_STRINGS = {
 "Redo": "Refazer",
 "Nothing to redo.": "Nada para refazer.",
 "Everyone voted. Next question in a moment…": "Todos votaram. Próxima pergunta em instantes…",
-"The call ended while this device was asleep or away.": "A chamada terminou enquanto este dispositivo estava em repouso ou ausente."
+"The call ended while this device was asleep or away.": "A chamada terminou enquanto este dispositivo estava em repouso ou ausente.",
+"Voice call": "Chamada",
+"Start voice call": "Iniciar chamada de voz",
+"You started a voice call.": "Você iniciou uma chamada de voz.",
+"{0} started a voice call.": "{0} iniciou uma chamada de voz.",
+"Join with video": "Entrar com vídeo"
 },
 "ru": {
 "Android TV": "Android TV",
@@ -21370,7 +21430,12 @@ window.CHER_STRINGS = {
 "Redo": "Повторить",
 "Nothing to redo.": "Нечего повторять.",
 "Everyone voted. Next question in a moment…": "Все проголосовали. Следующий вопрос через мгновение…",
-"The call ended while this device was asleep or away.": "Звонок завершился, пока это устройство было в спящем режиме или неактивно."
+"The call ended while this device was asleep or away.": "Звонок завершился, пока это устройство было в спящем режиме или неактивно.",
+"Voice call": "Звонок",
+"Start voice call": "Начать голосовой звонок",
+"You started a voice call.": "Вы начали голосовой звонок.",
+"{0} started a voice call.": "{0} начинает голосовой звонок.",
+"Join with video": "Присоединиться с видео"
 },
 "tl": {
 "Android TV": "Android TV",
@@ -23014,7 +23079,12 @@ window.CHER_STRINGS = {
 "Redo": "Ulitin",
 "Nothing to redo.": "Walang maaaring ulitin.",
 "Everyone voted. Next question in a moment…": "Bumoto na ang lahat. Susunod na tanong sa ilang saglit…",
-"The call ended while this device was asleep or away.": "Natapos ang tawag habang naka-sleep o wala ang device na ito."
+"The call ended while this device was asleep or away.": "Natapos ang tawag habang naka-sleep o wala ang device na ito.",
+"Voice call": "Tawag",
+"Start voice call": "Magsimula ng voice call",
+"You started a voice call.": "Nagsimula ka ng voice call.",
+"{0} started a voice call.": "Nagsimula si {0} ng voice call.",
+"Join with video": "Sumali nang may video"
 },
 "tr": {
 "Android TV": "Android TV",
@@ -24658,7 +24728,12 @@ window.CHER_STRINGS = {
 "Redo": "Yinele",
 "Nothing to redo.": "Yinelenecek bir şey yok.",
 "Everyone voted. Next question in a moment…": "Herkes oy verdi. Sıradaki soru birazdan…",
-"The call ended while this device was asleep or away.": "Bu cihaz uykudayken veya uzaktayken arama sona erdi."
+"The call ended while this device was asleep or away.": "Bu cihaz uykudayken veya uzaktayken arama sona erdi.",
+"Voice call": "Sesli arama",
+"Start voice call": "Sesli arama başlat",
+"You started a voice call.": "Sesli arama başlattın.",
+"{0} started a voice call.": "{0} sesli arama başlattı.",
+"Join with video": "Görüntülü katıl"
 },
 "uk": {
 "Android TV": "Android TV",
@@ -26302,7 +26377,12 @@ window.CHER_STRINGS = {
 "Redo": "Повторити",
 "Nothing to redo.": "Нічого повторювати.",
 "Everyone voted. Next question in a moment…": "Усі проголосували. Наступне питання за мить…",
-"The call ended while this device was asleep or away.": "Дзвінок завершився, поки цей пристрій був у режимі сну або неактивний."
+"The call ended while this device was asleep or away.": "Дзвінок завершився, поки цей пристрій був у режимі сну або неактивний.",
+"Voice call": "Дзвінок",
+"Start voice call": "Почати голосовий дзвінок",
+"You started a voice call.": "Ви почали голосовий дзвінок.",
+"{0} started a voice call.": "{0} починає голосовий дзвінок.",
+"Join with video": "Приєднатися з відео"
 },
 "vi": {
 "Android TV": "Android TV",
@@ -27946,7 +28026,12 @@ window.CHER_STRINGS = {
 "Redo": "Làm lại",
 "Nothing to redo.": "Không có gì để làm lại.",
 "Everyone voted. Next question in a moment…": "Mọi người đã bình chọn. Câu hỏi tiếp theo sắp đến…",
-"The call ended while this device was asleep or away.": "Cuộc gọi đã kết thúc khi thiết bị này đang ngủ hoặc không hoạt động."
+"The call ended while this device was asleep or away.": "Cuộc gọi đã kết thúc khi thiết bị này đang ngủ hoặc không hoạt động.",
+"Voice call": "Gọi thoại",
+"Start voice call": "Bắt đầu cuộc gọi thoại",
+"You started a voice call.": "Bạn đã bắt đầu cuộc gọi thoại.",
+"{0} started a voice call.": "{0} đã bắt đầu cuộc gọi thoại.",
+"Join with video": "Tham gia có video"
 },
 "zh-Hans": {
 "Android TV": "Android 电视",
@@ -29590,7 +29675,12 @@ window.CHER_STRINGS = {
 "Redo": "重做",
 "Nothing to redo.": "没有可重做的操作。",
 "Everyone voted. Next question in a moment…": "大家都投票了。马上进入下一题…",
-"The call ended while this device was asleep or away.": "此设备休眠或离开期间，通话已结束。"
+"The call ended while this device was asleep or away.": "此设备休眠或离开期间，通话已结束。",
+"Voice call": "语音通话",
+"Start voice call": "开始语音通话",
+"You started a voice call.": "你发起了语音通话。",
+"{0} started a voice call.": "{0} 发起了语音通话。",
+"Join with video": "开启视频加入"
 },
 "zh-Hant": {
 "Android TV": "Android 電視",
@@ -31234,6 +31324,11 @@ window.CHER_STRINGS = {
 "Redo": "重做",
 "Nothing to redo.": "沒有可重做的操作。",
 "Everyone voted. Next question in a moment…": "大家都投票了。馬上進入下一題…",
-"The call ended while this device was asleep or away.": "此裝置休眠或離開期間，通話已結束。"
+"The call ended while this device was asleep or away.": "此裝置休眠或離開期間，通話已結束。",
+"Voice call": "語音通話",
+"Start voice call": "開始語音通話",
+"You started a voice call.": "你發起了語音通話。",
+"{0} started a voice call.": "{0} 發起了語音通話。",
+"Join with video": "開啟視訊加入"
 }
 };

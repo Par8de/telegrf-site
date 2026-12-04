@@ -6147,7 +6147,7 @@
   function callPeer(L) {
     if (!vid || !peer || !peer.open || vid.peers.has(L.id)) return;
     let call = null;
-    try { call = pcFor(L).call(L.id, vid.local, { metadata: { cher: 'video' } }); } catch (_) {}
+    try { call = pcFor(L).call(L.id, vid.local, { metadata: vid.cam ? { cher: 'video' } : { cher: 'video', voice: 1 } }); } catch (_) {}
     if (call) { setupVideoCall(L, call); sendTo(L, { t: 'vid', cam: vid.cam ? 1 : 0, mic: vid.mic ? 1 : 0 }); }
   }
   // Make sure everyone in the call has a video link with us (people who join a group while video is on, too).
@@ -6155,21 +6155,24 @@
     if (!vid) return;
     for (const L of members()) if (live(L) && !vid.peers.has(L.id) && (L.proto >= 15 || members().length === 1)) callPeer(L);
   }
-  async function startVideo() {
+  // v123: voice calls. withCam false starts the same call with only the microphone; a blank picture stands in for
+  // the camera, so anyone can still turn theirs on later without the call starting over.
+  async function startVideo(withCam = true) {
     if (vid || !videoReady()) return;
     unlockAudio();
     let local;
-    try { local = fxCam(await navigator.mediaDevices.getUserMedia({ video: camConstraints('user'), audio: AUDIO_C })); }
-    catch (e) { mediaError(e, true); return; }
-    if (vid && !vid.joined) { joinVideo(true, local); return; }   // they started it at the same moment: join theirs
+    try { local = await navigator.mediaDevices.getUserMedia({ video: withCam ? camConstraints('user') : false, audio: AUDIO_C }); if (withCam) local = fxCam(local); }
+    catch (e) { mediaError(e, withCam); return; }
+    if (!withCam) { const b = blankVideoTrack(); if (b) local.addTrack(b); }
+    if (vid && !vid.joined) { joinVideo(withCam, local); return; }   // they started it at the same moment: join theirs
     if (vid || !videoReady()) { local.getTracks().forEach(t => t.stop()); return; }
     if (talk) stopTalk();
-    vid = { local, cam: true, mic: true, facing: 'user', joined: true, starter: null, peers: new Map() };
+    vid = { local, cam: withCam, mic: true, facing: 'user', joined: true, starter: null, voice: !withCam, peers: new Map() };
     for (const L of members()) L.vcam = L.vmic = false;
     meshVideo();
     if (!vid.peers.size) { endVideo(false, T("Couldn't start video. Try again.")); return; }
     sendVidState();
-    sysLine(T('You started video.'), true);
+    sysLine(withCam ? T('You started video.') : T('You started a voice call.'), true);
     renderVideo(); setTalkUI();
   }
   function gotVideoCall(L, call) {
@@ -6182,10 +6185,11 @@
     let fresh = false;
     if (!vid) {
       const v = blankVideoTrack(), a = quietAudioTrack();
-      vid = { local: new MediaStream([a, v].filter(Boolean)), cam: false, mic: false, facing: 'user', joined: false, placeholder: true, starter: L, peers: new Map() };
-      for (const M of members()) { M.vcam = M === L; M.vmic = M === L; }
+      const voice = !!(call.metadata && call.metadata.voice);
+      vid = { local: new MediaStream([a, v].filter(Boolean)), cam: false, mic: false, facing: 'user', joined: false, placeholder: true, starter: L, voice, peers: new Map() };
+      for (const M of members()) { M.vcam = M === L && !voice; M.vmic = M === L; }
       if (talk) stopTalk();
-      sysLine(T('{0} started video.', nameOf(L)), true);
+      sysLine(voice ? T('{0} started a voice call.', nameOf(L)) : T('{0} started video.', nameOf(L)), true);
       buzz([60, 40, 60]); playSound(TEXT_SOUND, vol('text'));
       fresh = true;
     }
@@ -6400,9 +6404,15 @@
     $('#gvid').hidden = !group || !on;
     document.body.classList.toggle('gvidbar', !$('#gvid').hidden);
     st.classList.toggle('invideo', on && !group);
-    $('#vidstart').hidden = on || !videoReady();
+    $('#vidstart').hidden = on || !videoReady(); $('#voicestart').hidden = $('#vidstart').hidden;
     $('#vidask').hidden = !(on && !vid.joined);
-    if (on && !vid.joined) $('#vidasktext').textContent = T('{0} started video. Turn on yours?', vid.starter ? nameOf(vid.starter) : T('Someone'));
+    if (on && !vid.joined) {   // v123: a voice call asks "Join" first; a video call asks to turn on the camera first
+      const who = vid.starter ? nameOf(vid.starter) : T('Someone'), vc = vid.voice;
+      $('#vidasktext').textContent = vc ? T('{0} started a voice call.', who) : T('{0} started video. Turn on yours?', who);
+      $('#vaskaudio').textContent = vc ? T('Join') : T('Just audio'); $('#vaskaudio').classList.toggle('ghost', !vc);
+      $('#vaskcam').textContent = vc ? T('Join with video') : T('Turn on camera'); $('#vaskcam').classList.toggle('ghost', vc);
+      $('#vaskaudio').parentNode.insertBefore(vc ? $('#vaskaudio') : $('#vaskcam'), vc ? $('#vaskcam') : $('#vaskaudio'));
+    }
     $('#vidbar').hidden = !(on && vid.joined);
     $('#vfull').hidden = group;
     if (!group) {
@@ -6441,7 +6451,8 @@
       $('#vfx').hidden = !vid.cam || !FX;
     }
   }
-  $('#vidstart').addEventListener('click', startVideo);
+  $('#vidstart').addEventListener('click', () => startVideo(true));
+  $('#voicestart').addEventListener('click', () => startVideo(false));
   $('#vaskcam').addEventListener('click', () => joinVideo(true));
   $('#vaskaudio').addEventListener('click', () => joinVideo(false));
   $('#vaskno').addEventListener('click', () => { if (vid) { sendAll({ t: 'vidend', declined: 1 }, 13); endVideo(false, T('You declined video.')); } });
@@ -7799,11 +7810,11 @@
   if (window.ResizeObserver) { const tl = $('#tiles'), ss = $('#session'); new ResizeObserver(() => ss.style.setProperty('--tilesh', tl.offsetHeight + 'px')).observe(tl); }
   // The camera and voice-note buttons live in the column of round buttons on the right of a call.
   { const rail = $('#livecol');
-    for (const id of ['#vidstart', '#addbtn']) { const b = $(id); if (b && rail) { b.classList.remove('icon-btn', 'gear', 'addbtn'); b.classList.add('railbtn'); rail.prepend(b); } }
+    for (const id of ['#voicestart', '#vidstart', '#addbtn']) { const b = $(id); if (b && rail) { b.classList.remove('icon-btn', 'gear', 'addbtn'); b.classList.add('railbtn'); rail.prepend(b); } }
     // the camera joins the bottom panel, next to the voice-note button
     const cam = $('#cambtn'), comp = $('#composer'); if (cam && comp) { cam.classList.remove('railbtn'); comp.insertBefore(cam, $('#mic')); }
     // labels under the round buttons
-    for (const [id, word] of [['#addbtn', 'Add'], ['#vidstart', 'Video'], ['#chirp', 'Beep'], ['#ptt', 'Walkie'], ['#livfiles', 'More'], ['#livleave', 'Leave']]) { const b = $(id); if (b) b.dataset.label = T(word); }
+    for (const [id, word] of [['#addbtn', 'Add'], ['#vidstart', 'Video'], ['#voicestart', 'Voice call'], ['#chirp', 'Beep'], ['#ptt', 'Walkie'], ['#livfiles', 'More'], ['#livleave', 'Leave']]) { const b = $(id); if (b) b.dataset.label = T(word); }
     // a modern three-line menu icon for Settings
     const sb = $('#settingsbtn svg'); if (sb) sb.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'; }
   // Their photo card shrinks to a small picture while typing or once the conversation gets long.

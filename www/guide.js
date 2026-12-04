@@ -1,7 +1,7 @@
 // The Telegrf guide: one source for the in-app guide (Settings → Help and support) and the PDF (tools/make-guide-pdf.mjs).
 // Sections marked owner: true are only in the owner's PDF. Keep it in plain words; update it when a feature changes.
 window.TELEGRF_GUIDE = {
-  version: 122,
+  version: 123,
   updated: 'November 2026',
   sections: [
     {
@@ -35,6 +35,7 @@ window.TELEGRF_GUIDE = {
       items: [
         { h: 'Hold to talk', p: 'Press and hold the round talk button to speak, like a walkie-talkie. Let go to listen.' },
         { h: 'Beep', p: 'Beep plays an alert on the other devices and makes your picture pulse there. Handy when someone isn\'t looking at their phone.' },
+        { h: 'Voice calls', p: 'Tap Voice call to talk with just your voices, like a phone call. The others are asked to Join (voice only) or Join with video. Anyone can turn their camera on partway through without the call starting over, and turn it off again.' },
         { h: 'Video calls', p: 'Tap Video. Your camera turns on, and the others are asked whether to turn on theirs, join with just audio, or decline. Nobody\'s camera ever turns on by itself. Video works with up to 4 people (10 in class mode). The buttons are microphone, camera, effects, switch camera, full screen, point on video, show a document and leave video.' },
         { h: 'The buttons in a call', p: 'Each round button has its name under it: Add, Video, Beep, Walkie, More and Leave. More is grouped into Share, Work and class, and Fun. On a phone the video bar keeps the microphone, camera, effects, switch camera and end buttons; full screen, documents and pointing are in More. The first time you are in a call, three quick tips show where things are.' },
         { h: 'Camera effects', p: 'Tap Effects during video for blurred or replaced backgrounds (or your own photo), face effects like dog, cat, avatar, hair and eye color, and color looks like Warm, Vintage and Noir. Effects run on your device.' },
@@ -210,7 +211,7 @@ window.TELEGRF_GUIDE = {
         { h: 'Admin page', p: 'telegrf.com/admin, signed in with the ADMIN_PASSWORD secret. Switch features on and off for everyone without an update, set a maintenance message, choose how VPN connections are treated, read reports, ban devices or networks, and answer support requests.' },
         { h: 'Support requests', p: 'New requests appear in the admin page under Support requests with the person\'s description, optional email, device details and screenshot. Your reply shows up in their app under My requests. Requests are deleted after 180 days.' },
         { h: 'What\'s stored', p: 'The website keeps switches, bans, reports, support requests, the pass-signing key, and for each number its public key, ring settings and blocked fingerprints. Never messages, photos, files, names or contact lists.' },
-        { h: 'Versions', p: 'Website and apps: Version 122 (Android 11.7). Everyone needs a recent version for the newest features; older versions keep working with the features they have.' },
+        { h: 'Versions', p: 'Website and apps: Version 123 (Android 11.7). Everyone needs a recent version for the newest features; older versions keep working with the features they have.' },
         { h: 'Later ideas (need a server)', p: 'Premium video relay for big groups, fax sending, DocuSign signatures, and dispatch.' }
       ]
     }
